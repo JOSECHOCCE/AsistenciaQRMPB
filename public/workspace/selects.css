@@ -1,0 +1,93 @@
+/* Keep the browser's form and keyboard behavior in every module. */
+@media (forced-colors: none) {
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f5e57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-size: 15px 15px;
+    padding-inline-end: 34px;
+  }
+
+  @supports (appearance: base-select) and selector(select::picker(select)) {
+    select:not([multiple]):is(:not([size]), [size="0"], [size="1"]),
+    select:not([multiple]):is(:not([size]), [size="0"], [size="1"])::picker(select) {
+      appearance: base-select;
+    }
+
+    select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) {
+      background-image: none;
+      align-items: center;
+      gap: 8px;
+      padding-inline-end: 11px;
+    }
+
+    select::picker(select) {
+      box-sizing: border-box;
+      max-inline-size: calc(100vi - 24px);
+      max-block-size: min(20rem, 55dvh);
+      overflow: auto;
+      overscroll-behavior: contain;
+      margin-block: 4px;
+      padding: 4px;
+      border: 1px solid var(--color-hairline, var(--border-default, #ddd0c5));
+      border-radius: 10px;
+      background: var(--color-surface, var(--bg-surface, #fff));
+      color: var(--color-ink, var(--ink, #231a17));
+      box-shadow: 0 10px 24px -12px rgb(52 11 23 / 35%);
+      font: inherit;
+    }
+
+    select::picker-icon {
+      flex: none;
+      color: var(--color-ink-muted, var(--ink-muted, #6f5e57));
+    }
+
+    select:open::picker-icon { rotate: 180deg; }
+
+    select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option {
+      min-block-size: 36px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:checked {
+      background: var(--color-wine-soft, var(--wine-soft, #f8ecef));
+      color: var(--color-wine-hover, var(--wine-hover, #611b2d));
+      font-weight: 600;
+    }
+
+    select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:not(:disabled):is(:hover, :focus-visible) {
+      background: var(--color-wine-soft, var(--wine-soft, #f8ecef));
+      outline: 1px solid var(--color-wine, var(--wine, #7a243a));
+      outline-offset: -1px;
+    }
+
+    select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--color-wine, var(--wine, #7a243a));
+    }
+
+    select[data-select-status] option:is([value="active" i], [value="suspended" i], [value="invited"], [value="INVITES"])::before {
+      content: "";
+      flex: none;
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 50%;
+      background: var(--status-dot);
+    }
+
+    select[data-select-status] option[value="active" i] { --status-dot: #36704e; }
+    select[data-select-status] option[value="suspended" i] { --status-dot: #a33451; }
+    select[data-select-status] option:is([value="invited"], [value="INVITES"]) { --status-dot: #a36619; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      select::picker-icon { transition: rotate 150ms ease-out; }
+    }
+  }
+}

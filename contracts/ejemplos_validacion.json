@@ -1,0 +1,239 @@
+[
+  {
+    "id": "CF-01",
+    "kind": "api",
+    "schema": "GateConfirmInput",
+    "valid": true,
+    "payload": {
+      "previewId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "id": "CF-02",
+    "kind": "api",
+    "schema": "GateConfirmInput",
+    "valid": false,
+    "payload": {
+      "previewId": "00000000-0000-4000-8000-000000000001",
+      "studentId": "00000000-0000-4000-8000-000000000002"
+    }
+  },
+  {
+    "id": "CF-03",
+    "kind": "api",
+    "schema": "GateConfirmInput",
+    "valid": false,
+    "payload": {
+      "previewId": "alumno-1"
+    }
+  },
+  {
+    "id": "CF-04",
+    "kind": "api",
+    "schema": "CloseInput",
+    "valid": true,
+    "payload": {
+      "closePreviewId": "00000000-0000-4000-8000-000000000001",
+      "expectedVersion": 2
+    }
+  },
+  {
+    "id": "CF-05",
+    "kind": "api",
+    "schema": "CloseInput",
+    "valid": false,
+    "payload": {
+      "closePreviewId": "00000000-0000-4000-8000-000000000001",
+      "expectedVersion": 0
+    }
+  },
+  {
+    "id": "CF-06",
+    "kind": "api",
+    "schema": "CloseInput",
+    "valid": false,
+    "payload": {
+      "closePreviewId": "00000000-0000-4000-8000-000000000001",
+      "expectedVersion": 2,
+      "absentIds": [
+        "00000000-0000-4000-8000-000000000002"
+      ]
+    }
+  },
+  {
+    "id": "CF-07",
+    "kind": "api",
+    "schema": "GuardianPatch",
+    "valid": true,
+    "payload": {
+      "displayName": "Apoderado de prueba",
+      "expectedVersion": 1,
+      "reason": "Rectificación sintética del nombre."
+    }
+  },
+  {
+    "id": "CF-08",
+    "kind": "api",
+    "schema": "GuardianPatch",
+    "valid": false,
+    "payload": {
+      "name": "Apoderado de prueba",
+      "expectedVersion": 1,
+      "reason": "Rectificación sintética del nombre."
+    }
+  },
+  {
+    "id": "CF-09",
+    "kind": "event",
+    "schema": null,
+    "valid": true,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "GateEntryConfirmed.v1",
+      "schemaVersion": 1,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "GATE_ENTRY",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "studentId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13",
+        "context": "GATE"
+      }
+    }
+  },
+  {
+    "id": "CF-10",
+    "kind": "event",
+    "schema": null,
+    "valid": false,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "GateEntryConfirmed.v1",
+      "schemaVersion": 1,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "CLASS_RESULT",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "studentId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13",
+        "context": "GATE"
+      }
+    }
+  },
+  {
+    "id": "CF-11",
+    "kind": "event",
+    "schema": null,
+    "valid": false,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "GateEntryConfirmed.v1",
+      "schemaVersion": 1,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "GATE_ENTRY",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "studentId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13",
+        "context": "CLASS"
+      }
+    }
+  },
+  {
+    "id": "CF-12",
+    "kind": "event",
+    "schema": null,
+    "valid": false,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "GateEntryConfirmed.v1",
+      "schemaVersion": 1,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "GATE_ENTRY",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "studentId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13",
+        "context": "GATE",
+        "studentName": "Dato personal innecesario"
+      }
+    }
+  },
+  {
+    "id": "CF-13",
+    "kind": "event",
+    "schema": null,
+    "valid": false,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "GateEntryConfirmed.v1",
+      "schemaVersion": 2,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "GATE_ENTRY",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "studentId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13",
+        "context": "GATE"
+      }
+    }
+  },
+  {
+    "id": "CF-14",
+    "kind": "event",
+    "schema": null,
+    "valid": true,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "ClassroomSessionClosed.v1",
+      "schemaVersion": 1,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "CLASS_SESSION",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "sessionId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13",
+        "closureCycle": 1
+      }
+    }
+  },
+  {
+    "id": "CF-15",
+    "kind": "event",
+    "schema": null,
+    "valid": false,
+    "payload": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "eventType": "ClassroomSessionClosed.v1",
+      "schemaVersion": 1,
+      "occurredAt": "2026-10-13T12:00:00Z",
+      "schoolId": "00000000-0000-4000-8000-000000000001",
+      "aggregateType": "CLASS_SESSION",
+      "aggregateId": "00000000-0000-4000-8000-000000000002",
+      "aggregateVersion": 1,
+      "correlationId": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "sessionId": "00000000-0000-4000-8000-000000000002",
+        "schoolDay": "2026-10-13"
+      }
+    }
+  }
+]

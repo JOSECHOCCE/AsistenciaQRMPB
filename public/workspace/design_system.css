@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+/* ==========================================================================
+   Asistencia Escolar v3 — Editorial Institutional Design System (Operate Mode)
+   Single source of tokens, typography, controls, surfaces & semantic states.
+   ========================================================================== */
+
+:root {
+  /* Palette — Institutional Warm Paper + Wine */
+  --bg-canvas: #faf5ef;
+  --bg-subtle: #f3eae1;
+  --bg-surface: #ffffff;
+  --bg-tint: #fdf8f3;
+  --bg-hover: #f9f1e9;
+
+  --wine: #7a243a;
+  --wine-hover: #611b2d;
+  --wine-deep: #4a1423;
+  --wine-rail-top: #541728;
+  --wine-rail-bottom: #3e0f1d;
+  --wine-soft: #f8ecef;
+  --wine-border: #e3c2ca;
+
+  --peach: #e8b49a;
+  --peach-soft: #f7e6dc;
+  --terracotta: #b85332;
+
+  --ink: #231a17;
+  --ink-secondary: #554640;
+  --ink-muted: #6f5e57;
+
+  --border-subtle: #eae0d7;
+  --border-default: #ddd0c5;
+  --border-strong: #c3aea1;
+
+  /* Semantic States */
+  --ok-bg: #ebf5ee;
+  --ok-border: #c1dec8;
+  --ok-ink: #1f5432;
+  --ok-dot: #2b7a4b;
+
+  --warn-bg: #fdf3e3;
+  --warn-border: #eccda1;
+  --warn-ink: #784a0f;
+  --warn-dot: #c67b1b;
+
+  --err-bg: #fcecef;
+  --err-border: #eac0c7;
+  --err-ink: #8c1d35;
+  --err-dot: #ba2645;
+
+  --info-bg: #f3ece6;
+  --info-border: #ddd1c7;
+  --info-ink: #574842;
+  --info-dot: #847169;
+
+  /* Legacy alias bindings so all 14 module stylesheets stay harmonized */
+  --ivory: var(--bg-canvas);
+  --paper: var(--bg-surface);
+  --work: var(--bg-surface);
+  --muted: var(--ink-muted);
+  --line: var(--border-subtle);
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+
+  /* Radii & Elevation (declare elevation once: border OR shadow) */
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --shadow-control: 0 1px 2px rgba(35, 26, 23, 0.06);
+  --shadow-active-tab: 0 1px 3px rgba(35, 26, 23, 0.1), 0 1px 1px rgba(35, 26, 23, 0.04);
+  --shadow-overlay: 0 22px 50px -16px rgba(35, 26, 23, 0.22), 0 4px 12px -2px rgba(35, 26, 23, 0.08);
+  --focus-ring: 0 0 0 3px rgba(122, 36, 58, 0.2);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion: var(--ease-out);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+
+  /* Layout Metrics */
+  --rail-width: 248px;
+  --content-max: 1440px;
+  --control-h: 40px;
+}
+
+/* Browser Surface Theming */
+::selection {
+  background: var(--wine);
+  color: #fff7f1;
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 24px;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scrollbar-color: #c7b1a4 var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font: 400 14px/1.55 var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Tabular figures everywhere data appears */
+.ds-num,
+table td,
+table th,
+time,
+input[type='date'],
+input[type='time'],
+input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+
+select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Accessible focus ring (clean, warm, unmistakable) */
+:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: var(--focus-ring);
+}
+
+/* Unified Segmented Tabs (Estudiantes, Asistencia, etc.) */
+.students-view-tabs,
+.ds-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin: 0 0 22px;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.students-view-tab,
+.ds-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: 500 13px/1.2 var(--font-sans);
+  letter-spacing: -0.005em;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.students-view-tab:hover:not(.is-active),
+.ds-segmented-btn:hover:not(.is-active) {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.students-view-tab.is-active,
+.ds-segmented-btn.is-active {
+  background: var(--bg-surface);
+  color: var(--wine);
+  font-weight: 600;
+  border-color: rgba(122, 36, 58, 0.12);
+  box-shadow: var(--shadow-active-tab);
+}
+
+/* Semantic Status Pills */
+.ds-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font: 600 12px/1.4 var(--font-sans);
+  white-space: nowrap;
+}
+
+.ds-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ds-pill--ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+.ds-pill--ok::before { background: var(--ok-dot); }
+
+.ds-pill--warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+.ds-pill--warn::before { background: var(--warn-dot); }
+
+.ds-pill--err {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-ink);
+}
+.ds-pill--err::before { background: var(--err-dot); }
+
+.ds-pill--neutral {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info-ink);
+}
+.ds-pill--neutral::before { background: var(--info-dot); }
+
+.ds-pill--wine {
+  background: var(--wine-soft);
+  border-color: var(--wine-border);
+  color: var(--wine);
+}
+.ds-pill--wine::before { background: var(--wine); }
+
+/* Skeleton Loading Bars (Operate mode standard) */
+.ds-skeleton {
+  display: block;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #f2e8df 25%, #faf4ee 50%, #f2e8df 75%);
+  background-size: 200% 100%;
+  animation: ds-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ds-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Clean Native Dialog Polish */
+dialog {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-overlay);
+}
+
+dialog::backdrop {
+  background: rgba(35, 26, 23, 0.44);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton { animation: none; }
+}

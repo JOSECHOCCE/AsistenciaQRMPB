@@ -1,0 +1,311 @@
+/* ==========================================================================
+   T5 · Rol Apoderado — Portal Familiar Editorial (GUARDIAN · ST-26)
+   Removes ghost shadows, thick 5px left stripes, and rose-drift tokens;
+   unifies the Family Portal with the warm archival Editorial Institutional
+   language while preserving calm, trustworthy family readability.
+   ========================================================================== */
+
+.workspace[data-role='GUARDIAN'] .page-heading {
+  margin-bottom: 14px;
+}
+
+.workspace[data-role='GUARDIAN'] .page-heading h1 {
+  font-size: 26px;
+}
+
+/* Harmonize Portal variables onto design_system.css palette */
+.st-por {
+  --por-burgundy: var(--wine-deep);
+  --por-burgundy-active: var(--wine);
+  --por-burgundy-soft: #963951;
+  --por-ivory: var(--bg-canvas);
+  --por-white: var(--bg-surface);
+  --por-border: var(--border-subtle);
+  --por-border-strong: var(--border-default);
+  --por-rose-head: var(--wine-soft);
+  --por-peach: var(--peach-soft);
+  --por-peach-deep: var(--peach);
+  --por-ink: var(--ink);
+  --por-ink-2: var(--ink-secondary);
+  --por-ink-muted: var(--ink-muted);
+  --por-puerta: var(--ok-ink);
+  --por-puerta-bg: var(--ok-bg);
+  --por-puerta-bd: var(--ok-border);
+  --por-amber: var(--warn-ink);
+  --por-amber-dot: var(--warn-dot);
+  --por-amber-bg: var(--warn-bg);
+  --por-amber-bd: var(--warn-border);
+  --por-crimson: var(--err-ink);
+  --por-crimson-bg: var(--err-bg);
+  --por-crimson-bd: var(--err-border);
+  --por-noclass: var(--info-ink);
+  --por-noclass-bg: var(--bg-subtle);
+  --por-shadow-soft: none;
+  --por-shadow-hero: none;
+  color: var(--ink);
+}
+
+/* Editorial Student Header & Sibling Switcher */
+.st-por-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.st-por-header-left h2 {
+  font: 500 24px/1.18 var(--font-serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.st-por-section-pill {
+  background: var(--wine-soft);
+  border: 1px solid var(--wine-border);
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.st-por-date-pill,
+.st-por-mode-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.st-por-switcher {
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+.st-por-student-btn {
+  padding: 4px 14px 4px 5px;
+}
+
+.st-por-student-btn.is-active {
+  background: var(--wine);
+  color: #fff9f4;
+  box-shadow: var(--shadow-active-tab);
+}
+
+.st-por-student-btn.is-active .st-por-avatar {
+  background: rgba(255, 249, 244, 0.2);
+  color: #fff9f4;
+}
+
+/* Primary Today Sheet — flat editorial architecture, zero nested shadows */
+.st-por-hoy-board {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: none;
+  margin-bottom: 20px;
+}
+
+.st-por-hoy-board::after {
+  display: none;
+}
+
+.st-por-hoy-title h3 {
+  font: 500 20px/1.2 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.st-por-date-tag {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.st-por-sync-seal {
+  background: var(--bg-tint);
+  border-color: var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+/* Puerta & Aula Journey Cards — remove thick 5px left stripe & ghost shadow */
+.st-por-journey-grid {
+  gap: 14px;
+}
+
+.st-por-journey-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: none;
+  background: var(--bg-tint);
+}
+
+.st-por-journey-card::before {
+  display: none;
+}
+
+.st-por-journey-card.tone-puerta {
+  border-color: var(--ok-border);
+  background: #f5fbf7;
+}
+
+.st-por-journey-card.tone-aula {
+  border-color: #c7d9f2;
+  background: #f5f9fe;
+}
+
+.st-por-journey-card.tone-pending {
+  border-color: var(--warn-border);
+  background: #fefaf2;
+}
+
+.st-por-journey-card.tone-missing {
+  border-color: var(--err-border);
+  background: #fdf6f7;
+}
+
+.st-por-journey-question {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.st-por-journey-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.st-por-journey-value {
+  font: 500 24px/1.15 var(--font-serif);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-por-journey-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* Resting Cards: Week Strip, Month Summary, History & Profile */
+.st-por-card,
+.st-por-week-card,
+.st-por-month-summary,
+.st-por-banner-state {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.st-por-week-head h3,
+.st-por-section-head h3 {
+  font: 500 18px/1.25 var(--font-serif);
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.st-por-week-pill {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-tint);
+}
+
+.st-por-week-pill:hover:not(.is-active) {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  transform: none;
+}
+
+.st-por-week-pill.is-active {
+  background: var(--wine);
+  border-color: var(--wine);
+  box-shadow: none;
+}
+
+.st-por-wp-num {
+  font: 500 20px/1 var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-por-record-row {
+  padding: 14px 20px;
+  border-bottom-color: var(--border-subtle);
+}
+
+.st-por-record-row:hover {
+  background: var(--bg-tint);
+}
+
+.st-por-btn-solid {
+  background: var(--wine);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.st-por-btn-solid:hover {
+  background: var(--wine-hover);
+  transform: none;
+}
+
+.st-por-btn-outline {
+  border-radius: var(--radius-md);
+  border-color: var(--border-default);
+  color: var(--ink);
+}
+.st-por-btn-outline:hover {
+  background: var(--wine-soft);
+  border-color: var(--wine-border);
+  color: var(--wine);
+}
+
+/* Sidebar Family Session Footer inside the Wine Rail */
+.sidebar-family-session {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 247, 241, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-family-identity strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff9f4;
+}
+
+.sidebar-family-identity small {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(232, 180, 154, 0.82);
+}
+
+.sidebar-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid rgba(232, 180, 154, 0.25);
+  border-radius: 9px;
+  background: rgba(255, 247, 241, 0.08);
+  color: #fff7f1;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color var(--dur-fast);
+}
+
+.sidebar-logout-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sidebar-logout-btn:hover {
+  background: rgba(255, 247, 241, 0.16);
+}

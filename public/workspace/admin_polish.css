@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Admin Modules Unified Editorial Polish Layer (T2)
+   Harmonizes students, roster, imports, credentials, families, structure,
+   calendar, staff, and supervision onto design_system.css tokens without
+   altering any functional IDs, DOM hooks, or backend contracts.
+   ========================================================================== */
+
+/* 1. Shared outer sheet treatment across every Admin module */
+.school-students .directory,
+.school-roster .roster-board,
+.school-imports .import-board,
+.school-credentials .cred-board,
+.school-credentials .cred-studio,
+.st-staff-directory,
+.st-fam-shell .st-fam-directory,
+.st-fam-shell .st-fam-board,
+.calendar-schedules,
+.calendar-body,
+.supervision-overview,
+.supervision-table-wrap,
+.supervision-filters,
+.supervision-state {
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+/* 2. Detail side rails — subtle archival tint instead of stark contrast */
+.school-students .student-detail,
+.st-staff-detail,
+.st-fam-detail,
+.school-credentials .cred-studio {
+  background: #fcfaf7;
+  border-left-color: var(--border-subtle);
+}
+
+/* 3. Consistent editorial sub-headings (Operate scale, never competing with h1) */
+.school-students h2,
+.school-roster h2,
+.school-imports .panel-head h2,
+.school-credentials .board-header h2,
+.st-staff-main-head h2,
+.st-fam-main-head h2,
+.structure-section-heading h2,
+.calendar-section-heading h2,
+.calendar-month-heading h2,
+.supervision-heading h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* 4. Remove jarring double-heading space in Supervision */
+.supervision-heading {
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.supervision-controls {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+.supervision-controls .button {
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  box-shadow: none;
+}
+.supervision-controls [aria-pressed='true'] {
+  background: var(--bg-surface);
+  color: var(--wine);
+  border-color: rgba(122, 36, 58, 0.12);
+  box-shadow: var(--shadow-active-tab);
+}
+.supervision-overview {
+  padding: 0;
+  overflow: hidden;
+}
+.supervision-progress-panel {
+  padding: 22px 24px;
+  border-radius: 0;
+  background: var(--bg-tint);
+  border-right: 1px solid var(--border-subtle);
+}
+.supervision-activity {
+  padding: 22px 24px;
+}
+.supervision-table thead th {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.supervision-table tbody tr:hover td,
+.supervision-table tbody tr:hover th {
+  background: var(--bg-tint);
+}
+.supervision-class-status {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+}
+.supervision-attention {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-lg);
+}
+
+/* 5. Structure (Estructura escolar) elevated from raw ivory into clean workboard */
+.school-structure {
+  padding-top: 0;
+}
+.structure-year {
+  margin-top: 0;
+  padding: 20px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.structure-year select {
+  font: 500 20px/1.25 var(--font-serif);
+  min-height: 44px;
+  border-color: var(--border-default);
+}
+.structure-sections {
+  margin-top: 26px;
+}
+.structure-table-wrap {
+  margin-top: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.structure-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.structure-table th {
+  padding: 11px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.structure-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.structure-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.structure-table tbody tr:hover td {
+  background: var(--bg-tint);
+}
+.structure-explanation {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-tint);
+}
+
+/* 6. Students, Staff, Families, Credentials filter bars & buttons harmonized */
+.school-students .search-field,
+.school-students .status-filter,
+.st-staff-search,
+.st-staff-select,
+.st-fam-search,
+.st-fam-select {
+  border-color: var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.school-students .search-field:focus-within,
+.school-students .status-filter:focus-within,
+.st-staff-search:focus-within,
+.st-staff-select:focus-within,
+.st-fam-search:focus-within,
+.st-fam-select:focus-within {
+  border-color: var(--wine);
+  box-shadow: var(--focus-ring);
+}
+
+.school-students .button,
+.school-roster .button,
+.school-imports .button,
+.school-credentials .button,
+.st-staff-btn,
+.st-fam-btn {
+  border-radius: var(--radius-md);
+}
+
+.school-students .student-row {
+  min-height: 64px;
+  border-radius: 8px;
+  transition: background-color var(--dur-fast);
+}
+.school-students .student-row:hover {
+  background: var(--bg-tint);
+}
+.school-students .student-row.is-selected {
+  background: var(--wine-soft);
+}
+
+/* 7. Staff summary strip & Calendar shift tabs harmonized */
+.st-staff-summary {
+  border-color: var(--border-subtle);
+  border-radius: 11px;
+}
+.calendar-context {
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+.calendar-shifts {
+  padding: 4px;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+}
+.calendar-shifts button {
+  min-height: 36px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+.calendar-shifts button[aria-pressed='true'] {
+  background: var(--bg-surface);
+  color: var(--wine);
+  box-shadow: var(--shadow-active-tab);
+}
+.calendar-day.regular { background: #eff7f1; }
+.calendar-day.holiday { background: #fdf4e3; }
+.calendar-day.off { background: #f6f2ee; }
+.calendar-day-number { font-size: 20px; }
+
+/* 8. Imports step rail polish */
+.school-imports .step-rail {
+  background: var(--bg-tint);
+  border-bottom-color: var(--border-subtle);
+}
+.school-imports .step-item.is-current {
+  border-bottom-color: var(--wine);
+}

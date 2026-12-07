@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#541728">
+  <title>Mi espacio · I.E.P. María Parado de Bellido</title>
+  <link rel="stylesheet" href="/workspace/design_system.css?v=2">
+  <link rel="stylesheet" href="/workspace/loading.css?v=741ebef128b8">
+  <link rel="stylesheet" href="/workspace/workspace.css?v=4">
+  <link rel="stylesheet" href="/workspace/admin_home.css?v=1">
+  <link rel="stylesheet" href="/workspace/calendar.css?v=1">
+  <link rel="stylesheet" href="/workspace/students.css?v=2">
+  <link rel="stylesheet" href="/workspace/roster.css?v=2107503e890c">
+  <link rel="stylesheet" href="/workspace/import_kit.css?v=72d31eb57eff">
+  <link rel="stylesheet" href="/workspace/imports.css?v=24468c85b942">
+  <link rel="stylesheet" href="/workspace/credentials.css?v=cbd21e595b5e">
+  <link rel="stylesheet" href="/workspace/gate.css?v=1">
+  <link rel="stylesheet" href="/workspace/gate_polish.css?v=1">
+  <link rel="stylesheet" href="/workspace/classroom.css?v=2">
+  <link rel="stylesheet" href="/workspace/classroom_polish.css?v=1">
+  <link rel="stylesheet" href="/workspace/staff.css?v=2">
+  <link rel="stylesheet" href="/workspace/families.css?v=42af350113ec">
+  <link rel="stylesheet" href="/workspace/supervision.css?v=2">
+  <link rel="stylesheet" href="/workspace/admin_polish.css?v=1">
+  <link rel="stylesheet" href="/workspace/portal.css?v=1">
+  <link rel="stylesheet" href="/workspace/portal_polish.css?v=1">
+  <link rel="stylesheet" href="/workspace/selects.css?v=1">
+  <script src="/workspace/admin_home.js?v=1" defer></script>
+  <script src="/workspace/calendar.js?v=b7625a40e8e1" defer></script>
+  <script src="/workspace/students.js?v=5dccc125137d" defer></script>
+  <script src="/workspace/roster.js?v=5d03ff97bd1d" defer></script>
+  <script src="/workspace/import_kit.js?v=2d51cc73d0ba" defer></script>
+  <script src="/workspace/imports.js?v=13d1e297787c" defer></script>
+  <script src="/workspace/credentials.js?v=e9157439c1d5" defer></script>
+  <script src="/workspace/gate.js?v=1" defer></script>
+  <script src="/workspace/classroom.js?v=f8e31dfbb45a" defer></script>
+  <script src="/workspace/staff.js?v=f82f8c917349" defer></script>
+  <script src="/workspace/families.js?v=18357f646f93" defer></script>
+  <script src="/workspace/supervision.js?v=b00e51db8544" defer></script>
+  <script src="/workspace/portal.js?v=8256d0e3f291" defer></script>
+  <script src="/workspace/workspace.js?v=19" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Barra institucional">
+      <a class="brand" href="/" aria-label="I.E.P. María Parado de Bellido, portada">
+        <span class="brand-institution">I.E.P.</span>
+        <span class="brand-name"><span>María Parado</span><span>de Bellido</span></span>
+        <small>Asistencia escolar</small>
+      </a>
+      <nav id="navigation" aria-label="Navegación principal"></nav>
+      <div id="sidebar-family-session" class="sidebar-family-session" hidden>
+        <div class="sidebar-family-identity">
+          <strong id="sidebar-family-name"></strong>
+          <small>Portal familiar · Apoderado</small>
+        </div>
+        <button id="sidebar-logout" class="sidebar-logout-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+      <div id="sidebar-role-badge" class="sidebar-footer-meta" hidden>
+        <span class="sidebar-role-dot" aria-hidden="true"></span>
+        <span id="sidebar-role-label"></span>
+      </div>
+    </aside>
+    <div class="work-area">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <button id="menu-toggle" class="icon-button mobile-menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Abrir navegación">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <p class="breadcrumb"><span class="breadcrumb-root">I.E.P. María Parado de Bellido</span><span class="breadcrumb-sep" aria-hidden="true">/</span><strong id="breadcrumb">Inicio</strong></p>
+          </div>
+          <div class="topbar-right">
+            <span id="topbar-day-pill" class="topbar-day-pill" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+              <time id="topbar-day-text"></time>
+            </span>
+            <div id="account" class="workspace-account" hidden>
+              <span class="account">
+                <span id="avatar" class="avatar" aria-hidden="true"></span>
+                <span class="account-meta">
+                  <span id="account-name"></span>
+                  <small id="active-role"></small>
+                </span>
+              </span>
+              <button id="logout" class="topbar-logout" type="button" title="Cerrar sesión">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Salir</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="workspace-state" class="state-panel" aria-live="polite" aria-atomic="true" aria-busy="true">
+          <div id="state-skeleton" class="state-skeleton" aria-hidden="true">
+            <span class="ds-skeleton" style="width:180px;height:14px"></span>
+            <span class="ds-skeleton" style="width:320px;height:30px"></span>
+            <span class="ds-skeleton" style="width:100%;max-width:520px;height:14px"></span>
+          </div>
+          <h1 id="state-title">Cargando tu espacio</h1>
+          <p id="state-description">Estamos verificando tu sesión y tus asignaciones.</p>
+          <div class="state-panel-actions">
+            <button id="retry" class="button primary" type="button" hidden>Volver a intentar</button>
+            <a id="sign-in" class="button primary" href="/login" hidden>Ir a inicio de sesión</a>
+          </div>
+        </section>
+        <div id="workspace-content" hidden>
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <h1 id="page-title">Mi espacio</h1>
+              <p id="page-description"></p>
+            </div>
+            <div class="page-heading-actions">
+              <button id="refresh" class="button secondary btn-refresh" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span>Actualizar</span>
+              </button>
+            </div>
+          </div>
+          <section id="workspace-context" class="context-panel" aria-labelledby="context-heading">
+            <div class="context-intro">
+              <span class="context-intro-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M3 21h18M9 21v-5h6v5"/></svg></span>
+              <div>
+                <h2 id="context-heading">Institución</h2>
+                <p id="school-name"></p>
+              </div>
+            </div>
+            <div class="context-fields">
+              <label id="school-field" hidden>Colegio<select id="school"></select></label>
+              <label>Perfil<select id="role"></select></label>
+              <label id="date-field">Fecha del colegio<input id="date" type="date" readonly></label>
+              <label id="context-field">Contexto<select id="context"></select></label>
+            </div>
+          </section>
+          <div id="view-content" aria-live="polite" aria-atomic="true"></div>
+          <section id="workspace-notes" class="work-notes" aria-label="Reglas de la jornada">
+            <div>
+              <span class="note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 21V3h12v18M10 12h1"/></svg></span>
+              <p><strong>Puerta</strong>Ingreso por fecha y turno, independiente del aula.</p>
+            </div>
+            <div>
+              <span class="note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21l4-5 4 5M7 7h10M7 11h6"/></svg></span>
+              <p><strong>Aula</strong>Una sesión no iniciada permanece pendiente. No genera ausencias.</p>
+            </div>
+          </section>
+          <footer class="page-footer">
+            <span>I.E.P. María Parado de Bellido</span>
+            <span>Asistencia escolar</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+  <noscript><p class="noscript">Activa JavaScript para verificar tu sesión y acceder a tu espacio.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,162 @@
+.supervision-dashboard { min-width: 0; color: var(--ink); }
+.supervision-heading, .supervision-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: end;
+  justify-content: space-between;
+}
+.supervision-heading { margin: 20px 0 14px; }
+.supervision-heading h2 { font: 600 clamp(2rem, 4vw, 3.1rem)/1.05 var(--serif); letter-spacing: -.028em; }
+.supervision-heading p { margin-top: 6px; color: var(--muted); }
+.supervision-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.supervision-controls {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7eee9;
+}
+.supervision-controls .button { border-color: transparent; background: transparent; color: var(--muted); }
+.supervision-controls [aria-pressed="true"] { border-color: var(--line); background: #fff; color: var(--wine); }
+.supervision-filters {
+  display: grid;
+  grid-template-columns: minmax(185px, 1.15fr) minmax(110px, 1fr) minmax(120px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.supervision-filters label, .supervision-detail label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.supervision-filters select, .supervision-filters input[type="date"],
+.supervision-detail input, .supervision-detail select, .supervision-detail textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #d8c4bd;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 13px var(--sans);
+}
+.supervision-date { display: flex; align-items: end; gap: 6px; min-width: 0; }
+.supervision-date label { flex: 1; }
+.supervision-date .button { min-height: 40px; }
+.supervision-filters .supervision-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--muted);
+}
+.supervision-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--wine); }
+.supervision-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(225px, 2fr);
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.supervision-progress-panel { padding: 16px; border-radius: 8px; background: var(--ivory); }
+.supervision-activity { padding: 16px; }
+.supervision-dashboard h3 { font: 600 1.4rem/1.2 var(--serif); letter-spacing: -.016em; }
+.supervision-figures { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 4vw, 54px); margin: 14px 0 10px; }
+.supervision-figures div { display: grid; }
+.supervision-figures strong { color: var(--wine-deep); font: 600 clamp(2rem, 4vw, 3.4rem)/1 var(--serif); font-variant-numeric: tabular-nums; }
+.supervision-figures div:nth-child(2) strong { color: #754719; }
+.supervision-figures span, .supervision-meter-note { color: var(--muted); font-size: 12px; }
+.supervision-meter-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin-top: 6px; }
+.supervision-overview progress { display: block; width: 100%; height: 7px; accent-color: var(--wine); }
+.supervision-summary-message { margin-top: 14px; max-width: 48ch; color: var(--muted); }
+.supervision-recent, .supervision-students, .supervision-attention ul { padding: 0; list-style: none; }
+.supervision-recent li, .supervision-students li, .supervision-attention li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.supervision-recent li:last-child, .supervision-attention li:last-child, .supervision-students li:last-child { border-bottom: 0; }
+.supervision-recent time { color: var(--wine); font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.supervision-dashboard small { display: block; line-height: 1.4; }
+.supervision-class-status, .supervision-attention, .supervision-notice { margin-top: 14px; border-radius: 8px; background: #f7e9e1; }
+.supervision-class-status { display: flex; flex-wrap: wrap; gap: 5px 20px; padding: 10px 14px; }
+.supervision-attention { padding: 14px 16px; }
+.supervision-attention li, .supervision-students li { justify-content: space-between; }
+.supervision-notice { padding: 10px 14px; color: var(--wine-deep); }
+.supervision-section-heading { margin: 18px 0 9px; }
+.supervision-table-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.supervision-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.supervision-table th, .supervision-table td { padding: 10px 13px; border-bottom: 1px solid #eaded7; text-align: start; }
+.supervision-table tr:last-child > * { border-bottom: 0; }
+.supervision-table thead th { background: #f9eee8; color: var(--muted); font-size: 12px; }
+.supervision-row-actions .button { min-height: 34px; margin: 2px 4px 2px 0; padding: 5px 9px; font-size: 12px; }
+.supervision-state { margin-top: 14px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.supervision-state p { margin: 7px 0 0; color: var(--muted); }
+.supervision-state .button { margin-top: 12px; }
+.supervision-detail {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 520px);
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: -12px 0 38px rgba(55, 22, 30, .18);
+}
+.supervision-detail::backdrop { background: rgba(47, 24, 29, .34); }
+.supervision-detail header { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--ivory); }
+.supervision-detail header h2 { font: 600 2rem/1.1 var(--serif); }
+.supervision-detail header p { margin-top: 6px; color: var(--muted); }
+.supervision-detail [data-part="detail"] { padding: 18px 22px; }
+.supervision-detail .supervision-actions { justify-content: flex-end; margin-top: 13px; }
+.supervision-detail-message { margin: 4px 22px 20px; color: var(--wine-deep); }
+.supervision-detail-message:empty { display: none; }
+.supervision-detail form { margin-top: 16px; }
+.supervision-detail textarea { resize: vertical; }
+.supervision-facts { margin: 0 0 13px; }
+.supervision-facts div { display: grid; grid-template-columns: minmax(95px, .8fr) minmax(0, 1.2fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.supervision-facts dt, .supervision-comparison dt { color: var(--muted); }
+.supervision-facts dd, .supervision-comparison dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.supervision-comparison, .supervision-report-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.supervision-comparison div, .supervision-confirmation { padding: 10px; border-radius: 7px; background: var(--ivory); }
+.supervision-confirmation, .supervision-report-dates + label { margin-top: 14px; }
+
+@media (max-width: 1110px) {
+  .supervision-filters { grid-template-columns: minmax(185px, 1.15fr) repeat(2, minmax(100px, 1fr)); }
+  .supervision-check { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .supervision-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .supervision-date { grid-column: 1 / -1; }
+  .supervision-overview { grid-template-columns: 1fr; }
+  .supervision-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .supervision-table, .supervision-table tbody { display: block; }
+  .supervision-table tr { display: flex; flex-wrap: wrap; gap: 5px 14px; padding: 10px 13px; border-bottom: 1px solid var(--line); }
+  .supervision-table tr:last-child { border-bottom: 0; }
+  .supervision-table th, .supervision-table td { display: block; padding: 0; border: 0; }
+  .supervision-table th[scope="row"], .supervision-row-actions { width: 100%; }
+  .supervision-table td[data-label]::before { display: block; content: attr(data-label); color: var(--muted); font-size: 11px; }
+}

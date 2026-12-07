@@ -1,0 +1,50 @@
+{
+  "name": "asistencia-escolar-v3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema de Control de Ingreso y Asistencia Escolar Diaria en Aula - v3",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "next lint",
+    "db:migrate": "tsx db/cli.ts up",
+    "db:rollback": "tsx db/cli.ts down",
+    "db:status": "tsx db/cli.ts status",
+    "demo:seed": "tsx tools/seed_local_demos.ts",
+    "demo:code": "tsx tools/seed_local_demos.ts --code",
+    "sim:init": "tsx tools/sim_onboarding.ts --init",
+    "sim:code": "tsx tools/sim_onboarding.ts --code",
+    "sim:history": "tsx tools/sim_onboarding.ts --history",
+    "identity:mail:worker": "tsx tools/identity_mail_worker.ts",
+    "gate:closure:worker": "tsx tools/gate_closure_worker.ts",
+    "telegram:notify:worker": "tsx tools/telegram_notify_worker.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.81.0",
+    "next": "^15.1.0",
+    "nodemailer": "10.2.1",
+    "pg": "^8.13.3",
+    "postcss": "^8.5.33",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "0.35.5",
+    "tailwindcss": "^4.3.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

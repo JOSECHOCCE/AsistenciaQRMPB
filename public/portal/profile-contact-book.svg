@@ -1,0 +1,25 @@
+<svg width="236" height="148" viewBox="0 0 236 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_329_447)">
+<rect width="236" height="148" rx="18" fill="#F8EFE5"/>
+<circle cx="174" cy="61" r="42" fill="#E8B49A" fill-opacity="0.59"/>
+<rect x="21" y="126" width="194" height="1" fill="#D8B7A7"/>
+<rect x="43" y="24" width="139" height="102" rx="9" fill="#7A243A"/>
+<rect x="55" y="32" width="131" height="91" rx="6" fill="#D6AEA0"/>
+<rect x="56" y="28" width="127" height="90" rx="9" fill="#FFFDFC"/>
+<rect x="176" y="40" width="21" height="14" rx="4" fill="#C5818B"/>
+<rect x="35" y="42" width="28" height="5" rx="2.5" fill="#481222"/>
+<rect x="35" y="71" width="28" height="5" rx="2.5" fill="#481222"/>
+<rect x="35" y="100" width="28" height="5" rx="2.5" fill="#481222"/>
+<rect x="67" y="53" width="36" height="36" rx="9" fill="#F7EBEE"/>
+<rect x="114" y="60" width="48" height="3" rx="1.5" fill="#7A243A"/>
+<rect x="114" y="74" width="39" height="2" rx="1" fill="#CEA899"/>
+<rect x="114" y="87" width="43" height="2" rx="1" fill="#CEA899"/>
+<path d="M89.375 67.5C89.375 69.9162 87.4162 71.875 85 71.875C82.5838 71.875 80.625 69.9162 80.625 67.5C80.625 65.0838 82.5838 63.125 85 63.125C87.4162 63.125 89.375 65.0838 89.375 67.5Z" stroke-width="1.575" stroke-linecap="round" stroke-linejoin="round" stroke="#7A243A"/>
+<path d="M92 78.875C92 77.0185 91.2625 75.238 89.9497 73.9253C88.637 72.6125 86.8565 71.875 85 71.875C83.1435 71.875 81.363 72.6125 80.0503 73.9253C78.7375 75.238 78 77.0185 78 78.875" stroke-width="1.575" stroke-linecap="round" stroke-linejoin="round" stroke="#7A243A"/>
+</g>
+<defs>
+<clipPath id="clip0_329_447">
+<rect width="236" height="148" fill="white"/>
+</clipPath>
+</defs>
+</svg>

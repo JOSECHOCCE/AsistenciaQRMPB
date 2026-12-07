@@ -1,0 +1,866 @@
+/* ST-15 · Asistencia en aula unificada (DEC-17, DEC-18, DEC-20, DEC-21) integrada en /workspace */
+.class-module {
+  margin-top: 18px;
+  color: var(--ink);
+}
+
+.class-module .icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.class-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.class-live-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.class-module .net-pill,
+.class-module .session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.class-module .net-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0d8a5f;
+  box-shadow: 0 0 0 3px rgba(13, 138, 95, 0.18);
+}
+
+.class-module .net-pill.is-offline {
+  border-color: #d7a6ae;
+  background: #fbecee;
+  color: #7d1d2d;
+}
+
+.class-module .net-pill.is-offline .net-dot {
+  background: #b91c32;
+  box-shadow: none;
+}
+
+.class-module .session-pill.is-open {
+  border-color: #a4dfc5;
+  background: #eef9f3;
+  color: #0b6344;
+}
+
+.class-module .session-pill.is-planned {
+  border-color: #e6c696;
+  background: #fdf4e7;
+  color: #7c450d;
+}
+
+.class-module .session-pill.is-closed {
+  border-color: #d6c5bc;
+  background: #f4ece7;
+  color: #5a4841;
+}
+
+.class-module .session-pill.is-warning {
+  border-color: #e6c696;
+  background: #fdf4e7;
+  color: #7c450d;
+}
+
+.class-channel-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid #e6d6cc;
+  border-radius: 10px;
+  background: #fffaf6;
+  font-size: 12.5px;
+}
+
+.class-channel-switch {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.class-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  margin-bottom: 16px;
+  border: 1px solid #d9b6b0;
+  border-radius: 12px;
+  background: #f9ecee;
+  color: #5c1e2a;
+}
+
+.class-banner.is-warning {
+  border-color: #e4c69e;
+  background: #fdf4e8;
+  color: #6b3b0e;
+}
+
+.class-banner.is-neutral {
+  border-color: var(--line);
+  background: #fff9f5;
+  color: var(--ink);
+}
+
+.class-banner.is-success {
+  border-color: #a4dfc5;
+  background: #eef9f3;
+  color: #0b5c3f;
+}
+
+.class-banner-copy strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.class-banner-copy p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ================================================================ */
+/* PIZARRA GRADUAL DOCENTE (TIEMPO 1 · DEC-21)                      */
+/* ================================================================ */
+.class-board-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.class-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.class-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.class-chip {
+  min-height: 34px;
+  padding: 5px 14px;
+  border: 1px solid #e2d2c8;
+  border-radius: 999px;
+  background: #fff;
+  color: #65524b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.class-chip.is-active {
+  border-color: #7a243a;
+  background: #7a243a;
+  color: #fff;
+}
+
+.class-search-input {
+  min-width: 220px;
+  max-width: 320px;
+  flex: 1 1 220px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #dfd0c6;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.class-board-group {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.class-board-group.is-muted {
+  background: #fffcfa;
+  border-color: #e8dad1;
+}
+
+.class-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid #efe4dc;
+}
+
+.class-group-header h2 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.class-group-header p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #6a5851;
+}
+
+.class-count-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #dfd0c6;
+  background: #f5ede7;
+  color: #5e4c45;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-count-pill.is-available {
+  border-color: #a4dfc5;
+  background: #eef9f3;
+  color: #0b6344;
+}
+
+.class-section-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f1e7e0;
+}
+
+.class-section-row:last-child {
+  border-bottom: 0;
+}
+
+.class-section-row.is-suggested {
+  background: #fffaf5;
+}
+
+.class-section-row.is-locked {
+  background: #faf5f1;
+  color: #6b5a53;
+}
+
+.class-section-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 240px;
+}
+
+.class-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.class-section-title strong {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.class-section-row.is-locked .class-section-title strong {
+  color: #5d4d47;
+}
+
+.class-tutor-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f6e4dc;
+  color: #7a243a;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.class-section-meta {
+  font-size: 12.5px;
+  color: #6d5a53;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.class-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #dfd2ca;
+  background: #f2eae4;
+  color: #5d4c45;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-lock-pill.is-live {
+  border-color: #d6c3b8;
+  background: #f6ede8;
+  color: #6e3a28;
+}
+
+/* ================================================================ */
+/* MODO FOCO DOCENTE (TIEMPO 2 · 1 SOLA AULA ACTIVA)                */
+/* ================================================================ */
+.class-focus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border: 1px solid #e4d4c9;
+  border-radius: 14px;
+  background: #fffaf6;
+}
+
+.class-focus-title h2 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.class-focus-title p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #67544d;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.class-release-btn {
+  border: 1px solid #d5a3ac;
+  background: #fff5f6;
+  color: #821d30;
+}
+
+.class-release-btn:hover {
+  background: #fce7ea;
+}
+
+.class-focus-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.05fr) minmax(320px, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.class-panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 18px;
+}
+
+.class-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.class-panel-head h3 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.class-scanner-viewport {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #23151a;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9ede6;
+  margin-bottom: 14px;
+}
+
+.class-scanner-viewport video {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.class-scanner-placeholder {
+  text-align: center;
+  padding: 24px 18px;
+  max-width: 320px;
+}
+
+.class-scanner-placeholder strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.class-scanner-placeholder p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #dcc8be;
+  line-height: 1.45;
+}
+
+.class-reticle {
+  position: absolute;
+  inset: 22px 44px;
+  border: 2px solid rgba(255, 224, 200, 0.55);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.class-laser {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f3a683, #fff, #f3a683, transparent);
+  box-shadow: 0 0 8px rgba(243, 166, 131, 0.85);
+  animation: classLaserSweep 2.4s ease-in-out infinite;
+}
+
+@keyframes classLaserSweep {
+  0%, 100% { top: 14%; }
+  50% { top: 84%; }
+}
+
+.class-scanner-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.class-scanner-controls input {
+  flex: 1 1 180px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid #dfd0c6;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* TARJETA CONGELADA 30S */
+.class-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.class-preview-empty {
+  padding: 28px 16px;
+  text-align: center;
+  border: 1px dashed #dfc9bc;
+  border-radius: 12px;
+  background: #fffaf7;
+  color: #6c5952;
+}
+
+.class-preview-identity {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.class-preview-photo {
+  width: 82px;
+  height: 98px;
+  border-radius: 10px;
+  border: 1px solid #e3d3c8;
+  background: #f5ece6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #7a243a;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.class-preview-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.class-preview-meta h4 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.class-preview-meta p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #66534c;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-ttl-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #f0e4dc;
+  overflow: hidden;
+}
+
+.class-ttl-fill {
+  height: 100%;
+  background: #7a243a;
+  transition: width 0.25s linear;
+}
+
+.class-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ================================================================ */
+/* MONITOR EN TIEMPO REAL — ADMINISTRADOR (DEC-21)                  */
+/* ================================================================ */
+.class-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.class-kpi-card {
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.class-kpi-card.is-live {
+  border-color: #a4dfc5;
+  background: #f3fbf7;
+}
+
+.class-kpi-card.is-warning {
+  border-color: #e6c696;
+  background: #fef8ef;
+}
+
+.class-kpi-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c5952;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.class-kpi-value {
+  display: block;
+  margin-top: 6px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.class-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow-x: auto;
+}
+
+.class-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.class-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #69564f;
+  background: #fbf6f2;
+  border-bottom: 1px solid #eadcd3;
+  white-space: nowrap;
+}
+
+.class-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f2e8e1;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.class-progress-box {
+  min-width: 120px;
+}
+
+.class-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #efe3db;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.class-progress-fill {
+  height: 100%;
+  background: #7a243a;
+  border-radius: 999px;
+}
+
+.class-progress-fill.is-done {
+  background: #0d8a5f;
+}
+
+.class-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.class-badge.is-open {
+  background: #eef9f3;
+  color: #0b6344;
+  border: 1px solid #a4dfc5;
+}
+
+.class-badge.is-planned {
+  background: #fdf4e7;
+  color: #7c450d;
+  border: 1px solid #e6c696;
+}
+
+.class-badge.is-closed {
+  background: #f4ece7;
+  color: #5a4841;
+  border: 1px solid #d6c5bc;
+}
+
+.class-badge.is-stale {
+  background: #fbecee;
+  color: #821d30;
+  border: 1px solid #d9a5ae;
+}
+
+.class-badge.is-present {
+  background: #eef9f3;
+  color: #0b6344;
+  border: 1px solid #a4dfc5;
+}
+
+.class-badge.is-not-reg {
+  background: #f4ece7;
+  color: #5a4841;
+  border: 1px solid #d6c5bc;
+}
+
+.class-badge.is-exempt {
+  background: #f1effb;
+  color: #4b3d85;
+  border: 1px solid #cfc8ec;
+}
+
+.class-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.class-row-actions .button {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+
+/* MODALES NATIVOS */
+.class-dialog {
+  max-width: 520px;
+  width: calc(100% - 28px);
+  padding: 0;
+  border: 1px solid #dfd0c6;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 22px 50px rgba(45, 22, 30, 0.22);
+}
+
+.class-dialog::backdrop {
+  background: rgba(34, 18, 24, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.class-dialog-body {
+  padding: 22px 24px;
+}
+
+.class-dialog-body h3 {
+  margin: 0 0 8px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 20px;
+}
+
+.class-dialog-body p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5f4d46;
+}
+
+.class-dialog-summary {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff9f5;
+  border: 1px solid #eadcd3;
+  margin-bottom: 14px;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+}
+
+.class-dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.class-dialog-field textarea,
+.class-dialog-field select,
+.class-dialog-field input[type="text"] {
+  padding: 9px 11px;
+  border: 1px solid #d9c8be;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.class-dialog-check {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.class-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.class-close-list {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #eadcd3;
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+
+.class-close-list li {
+  padding: 4px 0;
+  border-bottom: 1px solid #f5ece6;
+  list-style: none;
+}
+
+.class-close-list li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .class-focus-grid {
+    grid-template-columns: 1fr;
+  }
+  .class-kpi-grid {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+}

@@ -1,0 +1,2331 @@
+[
+  {
+    "method": "post",
+    "path": "/auth/login",
+    "id": "login",
+    "requirements": [
+      "RF-IAM-01"
+    ],
+    "permission": "PUBLIC",
+    "body": "LoginInput",
+    "result": "SessionView",
+    "status": 200,
+    "query": [],
+    "public": true,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/auth/logout",
+    "id": "logout",
+    "requirements": [
+      "RF-IAM-01"
+    ],
+    "permission": "SELF",
+    "body": null,
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/me",
+    "id": "getMe",
+    "requirements": [
+      "RF-IAM-01"
+    ],
+    "permission": "AUTHENTICATED",
+    "body": null,
+    "result": "SessionView",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/workspace",
+    "id": "getWorkspace",
+    "requirements": [
+      "RNF-04",
+      "RNF-10",
+      "RF-IAM-01"
+    ],
+    "permission": "AUTHENTICATED",
+    "body": null,
+    "result": "WorkspaceView",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": false,
+    "description": "Contexto propio vigente; MFA completo cuando sea requerido. Sin datos de demostración ni permisos derivados del cliente."
+  },
+  {
+    "method": "post",
+    "path": "/invitations",
+    "id": "invite",
+    "requirements": [
+      "RF-IAM-02"
+    ],
+    "permission": "ADMIN",
+    "body": "InviteInput",
+    "result": "Ack",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/invitations/accept",
+    "id": "acceptInvite",
+    "requirements": [
+      "RF-IAM-02"
+    ],
+    "permission": "PUBLIC",
+    "body": "InviteAccept",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": true,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/auth/recovery",
+    "id": "requestRecovery",
+    "requirements": [
+      "RF-IAM-02"
+    ],
+    "permission": "PUBLIC",
+    "body": "RecoveryInput",
+    "result": "Ack",
+    "status": 202,
+    "query": [],
+    "public": true,
+    "service": false,
+    "business": false,
+    "description": "Respuesta genérica sin enumerar cuentas; correo de identidad únicamente."
+  },
+  {
+    "method": "post",
+    "path": "/auth/recovery/complete",
+    "id": "completeRecovery",
+    "requirements": [
+      "RF-IAM-02"
+    ],
+    "permission": "PUBLIC",
+    "body": "RecoveryComplete",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": true,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/auth/mfa/setup",
+    "id": "setupMfa",
+    "requirements": [
+      "RF-IAM-04"
+    ],
+    "permission": "SELF",
+    "body": null,
+    "result": "MfaSetup",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/auth/mfa/verify",
+    "id": "verifyMfa",
+    "requirements": [
+      "RF-IAM-04"
+    ],
+    "permission": "SELF",
+    "body": "MfaInput",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/accounts",
+    "id": "listAccounts",
+    "requirements": [
+      "RF-IAM-03"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "AccountPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/accounts/{id}",
+    "id": "updateAccount",
+    "requirements": [
+      "RF-IAM-03"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "AccountPatch",
+    "result": "Account",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/scope-grants",
+    "id": "grantScope",
+    "requirements": [
+      "RF-IAM-03"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "ScopeGrantInput",
+    "result": "ScopeGrant",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/scope-grants/{id}/revoke",
+    "id": "revokeScope",
+    "requirements": [
+      "RF-IAM-03"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/school/config",
+    "id": "getConfig",
+    "requirements": [
+      "RF-SCH-01"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "SchoolConfig",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/school/config",
+    "id": "updateConfig",
+    "requirements": [
+      "RF-SCH-01"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "SchoolConfigInput",
+    "result": "SchoolConfig",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/academic-years",
+    "id": "listYears",
+    "requirements": [
+      "RF-SCH-01"
+    ],
+    "permission": "AUTHENTICATED",
+    "body": null,
+    "result": "YearPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/academic-years",
+    "id": "createYear",
+    "requirements": [
+      "RF-SCH-01"
+    ],
+    "permission": "ADMIN",
+    "body": "YearInput",
+    "result": "Year",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/academic-years/{id}/close",
+    "id": "closeYear",
+    "requirements": [
+      "RF-STU-06"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/structure",
+    "id": "listStructure",
+    "requirements": [
+      "RF-SCH-01"
+    ],
+    "permission": "SCOPED_READ",
+    "body": null,
+    "result": "StructureItemPage",
+    "status": 200,
+    "query": [
+      "kind",
+      "academicYearId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/structure",
+    "id": "createStructure",
+    "requirements": [
+      "RF-SCH-01",
+      "RF-SCH-02"
+    ],
+    "permission": "ADMIN",
+    "body": "StructureInput",
+    "result": "StructureItem",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/room-assignments",
+    "id": "listRoomAssignments",
+    "requirements": [
+      "RF-SCH-02"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "RoomAssignmentPage",
+    "status": 200,
+    "query": [
+      "academicYearId",
+      "sectionId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": false,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/room-assignments",
+    "id": "assignRoom",
+    "requirements": [
+      "RF-SCH-02"
+    ],
+    "permission": "ADMIN",
+    "body": "RoomAssignmentInput",
+    "result": "Ack",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/assignments",
+    "id": "listAssignments",
+    "requirements": [
+      "RF-SCH-05"
+    ],
+    "permission": "ADMIN_OR_SCOPED_TEACHER",
+    "body": null,
+    "result": "AssignmentPage",
+    "status": 200,
+    "query": [
+      "sectionId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/assignments",
+    "id": "createAssignment",
+    "requirements": [
+      "RF-SCH-05"
+    ],
+    "permission": "ADMIN",
+    "body": "AssignmentInput",
+    "result": "Assignment",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/assignments/{id}/revoke",
+    "id": "revokeAssignment",
+    "requirements": [
+      "RF-SCH-05"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/calendar",
+    "id": "getCalendar",
+    "requirements": [
+      "RF-SCH-04"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": null,
+    "result": "CalendarConfigurationView",
+    "status": 200,
+    "query": [
+      "schoolId",
+      "month"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Consulta mensual, horarios vigentes e historial."
+  },
+  {
+    "method": "post",
+    "path": "/calendar/reconciliation-preview",
+    "id": "previewCalendarReconciliation",
+    "requirements": [
+      "RF-SCH-03",
+      "RF-SCH-04"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "CalendarProposalInput",
+    "result": "CalendarProposal",
+    "status": 201,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Vista previa versionada de una fecha o un horario de ingreso con impacto real."
+  },
+  {
+    "method": "post",
+    "path": "/calendar/reconciliations",
+    "id": "commitCalendarReconciliation",
+    "requirements": [
+      "RF-SCH-03",
+      "RF-SCH-04"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "CalendarCommitInput",
+    "result": "CalendarCommitResult",
+    "status": 200,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Confirma la propuesta en la transaccion; rechaza impactos que requieren revision."
+  },
+  {
+    "method": "get",
+    "path": "/students",
+    "id": "listStudents",
+    "requirements": [
+      "RF-STU-01"
+    ],
+    "permission": "ADMIN_OR_SCOPED_READ",
+    "body": null,
+    "result": "StudentPage",
+    "status": 200,
+    "query": [
+      "schoolId",
+      "sectionId",
+      "q",
+      "dni",
+      "shift",
+      "status",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "La interfaz administrativa aplica ADMIN vigente y MFA; DNI exacto y turno por matrícula efectiva en la fecha escolar del servidor."
+  },
+  {
+    "method": "post",
+    "path": "/students",
+    "id": "createStudent",
+    "requirements": [
+      "RF-STU-01"
+    ],
+    "permission": "ADMIN",
+    "body": "StudentInput",
+    "result": "Student",
+    "status": 201,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/students/{id}",
+    "id": "getStudent",
+    "requirements": [
+      "RF-STU-01"
+    ],
+    "permission": "OBJECT_READ",
+    "body": null,
+    "result": "Student",
+    "status": 200,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/students/{id}",
+    "id": "updateStudent",
+    "requirements": [
+      "RF-STU-01"
+    ],
+    "permission": "ADMIN",
+    "body": "StudentPatch",
+    "result": "Student",
+    "status": 200,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/students/{id}/deactivate",
+    "id": "deactivateStudent",
+    "requirements": [
+      "RF-STU-01"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/students/{id}/photos",
+    "id": "uploadPhoto",
+    "requirements": [
+      "RF-STU-02"
+    ],
+    "permission": "ADMIN",
+    "body": "BINARY",
+    "result": "PhotoView",
+    "status": 201,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/students/{id}/photo",
+    "id": "getPhoto",
+    "requirements": [
+      "RF-STU-02"
+    ],
+    "permission": "OBJECT_READ",
+    "body": null,
+    "result": "PhotoView",
+    "status": 200,
+    "query": [
+      "schoolId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Vista privada autenticada, sin token portador en URL; bytes requieren sesión ADMIN vigente, versión activa y vista no vencida."
+  },
+  {
+    "method": "get",
+    "path": "/students/{id}/photo/content",
+    "id": "getStudentPhotoContent",
+    "requirements": [
+      "RF-STU-02"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "BINARY",
+    "status": 200,
+    "query": [
+      "schoolId",
+      "photoId",
+      "expires"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Fotografía recodificada privada. Revalida la sesión y el acceso ADMIN, exige versión activa y vista vigente; no-store y nosniff."
+  },
+  {
+    "method": "post",
+    "path": "/enrollments",
+    "id": "createEnrollment",
+    "requirements": [
+      "RF-STU-03"
+    ],
+    "permission": "ADMIN",
+    "body": "EnrollmentInput",
+    "result": "Enrollment",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/enrollments/{id}",
+    "id": "changeEnrollment",
+    "requirements": [
+      "RF-STU-03"
+    ],
+    "permission": "ADMIN",
+    "body": "EnrollmentChange",
+    "result": "Enrollment",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/students/{id}/enrollments",
+    "id": "listEnrollmentHistory",
+    "requirements": [
+      "RF-STU-03"
+    ],
+    "permission": "OBJECT_READ",
+    "body": null,
+    "result": "EnrollmentPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/uploads",
+    "id": "createUploadTicket",
+    "requirements": [
+      "RF-STU-04",
+      "RF-COR-01"
+    ],
+    "permission": "AUTHORIZED_PURPOSE",
+    "body": "UploadTicketInput",
+    "result": "UploadTicket",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/imports/preview",
+    "id": "previewImport",
+    "requirements": [
+      "RF-STU-04"
+    ],
+    "permission": "ADMIN",
+    "body": "ImportPreviewInput",
+    "result": "ImportPreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/imports/{id}",
+    "id": "getImport",
+    "requirements": [
+      "RF-STU-04",
+      "RF-STU-05"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "ImportPreview",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/imports/{id}/commit",
+    "id": "commitImport",
+    "requirements": [
+      "RF-STU-05"
+    ],
+    "permission": "ADMIN",
+    "body": "ImportCommit",
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/promotions/preview",
+    "id": "previewPromotion",
+    "requirements": [
+      "RF-STU-06"
+    ],
+    "permission": "ADMIN",
+    "body": "PromotionPreviewInput",
+    "result": "ImportPreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/promotions/{id}/commit",
+    "id": "commitPromotion",
+    "requirements": [
+      "RF-STU-06"
+    ],
+    "permission": "ADMIN",
+    "body": "ImportCommit",
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/guardians",
+    "id": "listGuardians",
+    "requirements": [
+      "RF-FAM-01"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "GuardianPage",
+    "status": 200,
+    "query": [
+      "q",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/guardians",
+    "id": "createGuardian",
+    "requirements": [
+      "RF-FAM-01"
+    ],
+    "permission": "ADMIN",
+    "body": "GuardianInput",
+    "result": "Guardian",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/guardian-links",
+    "id": "createGuardianLink",
+    "requirements": [
+      "RF-FAM-01"
+    ],
+    "permission": "ADMIN",
+    "body": "LinkInput",
+    "result": "GuardianLink",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/guardian-links/{id}/revoke",
+    "id": "revokeGuardianLink",
+    "requirements": [
+      "RF-FAM-01"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/family/contact",
+    "id": "changeFamilyContact",
+    "requirements": [
+      "RF-FAM-02"
+    ],
+    "permission": "GUARDIAN_SELF",
+    "body": "ContactChange",
+    "result": "Ack",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/family/contact/verify",
+    "id": "verifyFamilyContact",
+    "requirements": [
+      "RF-FAM-02"
+    ],
+    "permission": "GUARDIAN_SELF",
+    "body": "ContactVerify",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/students/{id}/credentials",
+    "id": "issueCredential",
+    "requirements": [
+      "RF-QR-01"
+    ],
+    "permission": "ADMIN",
+    "body": "CredentialInput",
+    "result": "Credential",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/credentials/{id}/revoke",
+    "id": "revokeCredential",
+    "requirements": [
+      "RF-QR-03"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/credentials/{id}/card",
+    "id": "getCard",
+    "requirements": [
+      "RF-QR-02"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "FileView",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/card-batches",
+    "id": "createCardBatch",
+    "requirements": [
+      "RF-QR-02"
+    ],
+    "permission": "ADMIN",
+    "body": "BatchCardsInput",
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/gate/days",
+    "id": "listGateDays",
+    "requirements": [
+      "RF-GAT-01"
+    ],
+    "permission": "GATE_SCOPE",
+    "body": null,
+    "result": "GateDayPage",
+    "status": 200,
+    "query": [
+      "schoolDay",
+      "shiftId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/scan-contexts",
+    "id": "createScanContext",
+    "requirements": [
+      "RF-GAT-02",
+      "RF-CLA-03"
+    ],
+    "permission": "SCAN_SCOPE",
+    "body": "ScanContextInput",
+    "result": "ScanContext",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/scan-contexts/{id}/end",
+    "id": "endScanContext",
+    "requirements": [
+      "RF-GAT-02"
+    ],
+    "permission": "OWNER",
+    "body": null,
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/scan-previews",
+    "id": "previewQr",
+    "requirements": [
+      "RF-GAT-03",
+      "RF-CLA-03"
+    ],
+    "permission": "SCAN_OWNER",
+    "body": "QrPreviewInput",
+    "result": "ScanPreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/manual-previews",
+    "id": "previewManual",
+    "requirements": [
+      "RF-GAT-05",
+      "RF-CLA-06"
+    ],
+    "permission": "SCAN_OWNER",
+    "body": "ManualPreviewInput",
+    "result": "ScanPreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/scan-previews/{id}/cancel",
+    "id": "cancelPreview",
+    "requirements": [
+      "RF-GAT-03",
+      "RF-CLA-03"
+    ],
+    "permission": "OWNER",
+    "body": null,
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/gate/confirm",
+    "id": "confirmGate",
+    "requirements": [
+      "RF-GAT-04"
+    ],
+    "permission": "GATE_SCAN_OWNER",
+    "body": "GateConfirmInput",
+    "result": "AttendanceRecord",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Replays de la misma clave devuelven el resultado sin un nuevo registro. CLASS preview se rechaza."
+  },
+  {
+    "method": "get",
+    "path": "/gate/entries",
+    "id": "listGateEntries",
+    "requirements": [
+      "RF-GAT-04"
+    ],
+    "permission": "GATE_OR_TUTOR_SCOPE",
+    "body": null,
+    "result": "AttendanceRecordPage",
+    "status": 200,
+    "query": [
+      "schoolDay",
+      "sectionId",
+      "studentId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/operations/{operationKey}",
+    "id": "getOperation",
+    "requirements": [
+      "RF-OPS-02"
+    ],
+    "permission": "OWNER",
+    "body": null,
+    "result": "Operation",
+    "status": 200,
+    "query": [
+      "operationName"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/class/sessions",
+    "id": "listClassSessions",
+    "requirements": [
+      "RF-CLA-01"
+    ],
+    "permission": "CLASS_SCOPE",
+    "body": null,
+    "result": "ClassSessionPage",
+    "status": 200,
+    "query": [
+      "schoolDay",
+      "sectionId",
+      "state",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/class/sessions/{id}",
+    "id": "getClassSession",
+    "requirements": [
+      "RF-CLA-01"
+    ],
+    "permission": "CLASS_SCOPE",
+    "body": null,
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/start",
+    "id": "startClassSession",
+    "requirements": [
+      "RF-CLA-02"
+    ],
+    "permission": "CLASS_START_SCOPE",
+    "body": "SessionStart",
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/class/sessions/{id}/roster",
+    "id": "getClassRoster",
+    "requirements": [
+      "RF-CLA-01"
+    ],
+    "permission": "CLASS_SCOPE",
+    "body": null,
+    "result": "StudentPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/class/sessions/{id}/results",
+    "id": "getClassResults",
+    "requirements": [
+      "RF-CLA-04"
+    ],
+    "permission": "CLASS_SCOPE",
+    "body": null,
+    "result": "AttendanceRecordPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/confirm",
+    "id": "confirmClass",
+    "requirements": [
+      "RF-CLA-04",
+      "RF-CLA-05"
+    ],
+    "permission": "CLASS_OWNER",
+    "body": "ConfirmInput",
+    "result": "AttendanceRecord",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/results/{id}/invalidate",
+    "id": "invalidateOpenResult",
+    "requirements": [
+      "RF-CLA-07"
+    ],
+    "permission": "CLASS_OWNER",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/close-preview",
+    "id": "previewClassClose",
+    "requirements": [
+      "RF-CLA-08"
+    ],
+    "permission": "CLASS_OWNER",
+    "body": "SessionStart",
+    "result": "ClosePreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/close",
+    "id": "closeClassSession",
+    "requirements": [
+      "RF-CLA-09"
+    ],
+    "permission": "CLASS_OWNER",
+    "body": "CloseInput",
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/transfers",
+    "id": "requestTransfer",
+    "requirements": [
+      "RF-CLA-10"
+    ],
+    "permission": "OWNER_OR_ADMIN",
+    "body": "TransferInput",
+    "result": "Transfer",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/transfers/{id}/accept",
+    "id": "acceptTransfer",
+    "requirements": [
+      "RF-CLA-10"
+    ],
+    "permission": "TRANSFER_RECIPIENT",
+    "body": "SessionStart",
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/takeover",
+    "id": "takeOverSession",
+    "requirements": [
+      "RF-CLA-10"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "TransferInput",
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/reopen-preview",
+    "id": "previewClassReopen",
+    "requirements": [
+      "RF-CLA-12"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "ReopenPreviewInput",
+    "result": "ReopenPreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Impacto calculado por servidor; conserva razón y propietario propuesto, versión y TTL. No cambia la sesión."
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/reopen",
+    "id": "reopenClassSession",
+    "requirements": [
+      "RF-CLA-12"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "ReopenInput",
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/corrections",
+    "id": "listCorrections",
+    "requirements": [
+      "RF-COR-01"
+    ],
+    "permission": "REQUESTER_OR_REVIEW_SCOPE",
+    "body": null,
+    "result": "CorrectionPage",
+    "status": 200,
+    "query": [
+      "sectionId",
+      "studentId",
+      "state",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/corrections",
+    "id": "requestCorrection",
+    "requirements": [
+      "RF-COR-01",
+      "RF-GAT-07"
+    ],
+    "permission": "SCOPED_REQUESTER",
+    "body": "CorrectionInput",
+    "result": "Correction",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "GUARDIAN solo JUSTIFICATION sobre estudiante vinculado; requestedChange vacío, sin autorizar cambios de presencia, puntualidad, alumno ni padrón. Tutor limita CLASS a su sección; el permiso de solicitud no concede aprobación."
+  },
+  {
+    "method": "post",
+    "path": "/corrections/{id}/decision",
+    "id": "decideCorrection",
+    "requirements": [
+      "RF-COR-02"
+    ],
+    "permission": "ADMIN_OR_CLASS_TUTOR",
+    "body": "DecisionInput",
+    "result": "Correction",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/corrections/{id}/withdraw",
+    "id": "withdrawCorrection",
+    "requirements": [
+      "RF-COR-01"
+    ],
+    "permission": "REQUESTER",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/exemptions",
+    "id": "createExemption",
+    "requirements": [
+      "RF-COR-03"
+    ],
+    "permission": "ADMIN_OR_CLASS_TUTOR",
+    "body": "ExemptionInput",
+    "result": "Ack",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/roster-amendment-preview",
+    "id": "previewRosterAmendment",
+    "requirements": [
+      "RF-COR-04"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "RosterAmendmentInput",
+    "result": "RosterAmendmentPreview",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/sessions/{id}/roster-amendments",
+    "id": "commitRosterAmendment",
+    "requirements": [
+      "RF-COR-04"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "RosterAmendmentCommit",
+    "result": "ClassSession",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/supervision/sessions",
+    "id": "getSupervision",
+    "requirements": [
+      "RF-SUP-01",
+      "RF-SUP-02"
+    ],
+    "permission": "ADMIN_OR_TUTOR_SCOPE",
+    "body": null,
+    "result": "ClassSessionPage",
+    "status": 200,
+    "query": [
+      "schoolDay",
+      "sectionId",
+      "state",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/discrepancies",
+    "id": "listDiscrepancies",
+    "requirements": [
+      "RF-SUP-03"
+    ],
+    "permission": "ADMIN_OR_TUTOR_SCOPE",
+    "body": null,
+    "result": "DiscrepancyPage",
+    "status": 200,
+    "query": [
+      "schoolDay",
+      "sectionId",
+      "state",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/discrepancies/{id}",
+    "id": "updateDiscrepancy",
+    "requirements": [
+      "RF-SUP-04"
+    ],
+    "permission": "ADMIN_OR_TUTOR_SCOPE",
+    "body": "DiscrepancyUpdate",
+    "result": "Discrepancy",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/class/sessions/{id}/history",
+    "id": "getSessionHistory",
+    "requirements": [
+      "RF-SUP-05"
+    ],
+    "permission": "ADMIN_OR_TUTOR_SCOPE",
+    "body": null,
+    "result": "AuditEventPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/family/students",
+    "id": "listFamilyStudents",
+    "requirements": [
+      "RF-POR-01"
+    ],
+    "permission": "GUARDIAN",
+    "body": null,
+    "result": "StudentPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/family/students/{id}/today",
+    "id": "getFamilyToday",
+    "requirements": [
+      "RF-POR-01"
+    ],
+    "permission": "CURRENT_GUARDIAN_LINK",
+    "body": null,
+    "result": "DailyHistory",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/family/students/{id}/summary",
+    "id": "getFamilySummary",
+    "requirements": [
+      "RF-POR-02"
+    ],
+    "permission": "CURRENT_GUARDIAN_LINK",
+    "body": null,
+    "result": "SummaryPage",
+    "status": 200,
+    "query": [
+      "from",
+      "to",
+      "context"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/family/students/{id}/calendar",
+    "id": "getFamilyCalendar",
+    "requirements": [
+      "RF-POR-03"
+    ],
+    "permission": "CURRENT_GUARDIAN_LINK",
+    "body": null,
+    "result": "DailyHistoryPage",
+    "status": 200,
+    "query": [
+      "from",
+      "to",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/family/students/{id}/history",
+    "id": "getFamilyHistory",
+    "requirements": [
+      "RF-POR-04"
+    ],
+    "permission": "CURRENT_GUARDIAN_LINK",
+    "body": null,
+    "result": "DailyHistoryPage",
+    "status": 200,
+    "query": [
+      "from",
+      "to",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/reports/summary",
+    "id": "getReportSummary",
+    "requirements": [
+      "RF-REP-01",
+      "RF-REP-02"
+    ],
+    "permission": "ADMIN_OR_TUTOR_SCOPE",
+    "body": null,
+    "result": "SummaryPage",
+    "status": 200,
+    "query": [
+      "from",
+      "to",
+      "context",
+      "sectionId",
+      "studentId"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/exports",
+    "id": "createExport",
+    "requirements": [
+      "RF-REP-03",
+      "RF-REP-04",
+      "RF-POR-04"
+    ],
+    "permission": "AUTHORIZED_EXPORT_SCOPE",
+    "body": "ExportInput",
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/exports/{id}",
+    "id": "getExport",
+    "requirements": [
+      "RF-REP-03",
+      "RF-REP-04"
+    ],
+    "permission": "CURRENT_EXPORT_SCOPE",
+    "body": null,
+    "result": "Job",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/exports/{id}/file",
+    "id": "downloadExport",
+    "requirements": [
+      "RF-REP-03",
+      "RF-REP-04"
+    ],
+    "permission": "CURRENT_EXPORT_SCOPE",
+    "body": null,
+    "result": "FileView",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/audit-events",
+    "id": "listAudit",
+    "requirements": [
+      "RF-OPS-01"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "AuditEventPage",
+    "status": 200,
+    "query": [
+      "from",
+      "to",
+      "objectId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/jobs",
+    "id": "listJobs",
+    "requirements": [
+      "RF-OPS-05"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "JobPage",
+    "status": 200,
+    "query": [
+      "state",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/jobs/{id}/retry",
+    "id": "retryJob",
+    "requirements": [
+      "RF-OPS-05"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/privacy-requests",
+    "id": "createPrivacyRequest",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN_OR_CURRENT_GUARDIAN_LINK",
+    "body": "PrivacyRequestInput",
+    "result": "PrivacyRequest",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/privacy-requests/{id}/decision",
+    "id": "decidePrivacyRequest",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "DecisionInput",
+    "result": "PrivacyRequest",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/retention/dry-run",
+    "id": "previewRetention",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "RetentionDryRunInput",
+    "result": "RetentionDryRun",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/retention/execute",
+    "id": "executeRetention",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "RetentionExecute",
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/incidents",
+    "id": "createIncident",
+    "requirements": [
+      "RF-OPS-09"
+    ],
+    "permission": "STAFF_SCOPED",
+    "body": "IncidentInput",
+    "result": "Ack",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/incidents/{id}/resolve",
+    "id": "resolveIncident",
+    "requirements": [
+      "RF-OPS-09"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/internal/jobs/{jobName}",
+    "id": "runInternalJob",
+    "requirements": [
+      "RF-OPS-05",
+      "RF-GAT-06",
+      "RF-CLA-11"
+    ],
+    "permission": "SERVICE",
+    "body": null,
+    "result": "Job",
+    "status": 202,
+    "query": [],
+    "public": false,
+    "service": true,
+    "business": true,
+    "description": "Allowlist de jobs; no cierre automático de aula. Firma/identidad de servicio, límites y lease."
+  },
+  {
+    "method": "get",
+    "path": "/health/live",
+    "id": "liveness",
+    "requirements": [
+      "RF-OPS-09"
+    ],
+    "permission": "PUBLIC",
+    "body": null,
+    "result": "Health",
+    "status": 200,
+    "query": [],
+    "public": true,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/health/ready",
+    "id": "readiness",
+    "requirements": [
+      "RF-OPS-09"
+    ],
+    "permission": "SERVICE",
+    "body": null,
+    "result": "Health",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": true,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/academic-years/{id}",
+    "id": "updateYear",
+    "requirements": [
+      "RF-SCH-01"
+    ],
+    "permission": "ADMIN",
+    "body": "YearPatch",
+    "result": "Year",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "patch",
+    "path": "/structure/{id}",
+    "id": "updateStructure",
+    "requirements": [
+      "RF-SCH-01",
+      "RF-SCH-02"
+    ],
+    "permission": "ADMIN",
+    "body": "StructurePatch",
+    "result": "StructureItem",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/room-assignments/{id}/end",
+    "id": "endRoomAssignment",
+    "requirements": [
+      "RF-SCH-02"
+    ],
+    "permission": "ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/schedules",
+    "id": "listSchedules",
+    "requirements": [
+      "RF-SCH-03"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": null,
+    "result": "CalendarConfigurationView",
+    "status": 200,
+    "query": [
+      "schoolId",
+      "month"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Vista de horarios y calendario del colegio."
+  },
+  {
+    "method": "patch",
+    "path": "/guardians/{id}",
+    "id": "updateGuardian",
+    "requirements": [
+      "RF-FAM-01"
+    ],
+    "permission": "ADMIN",
+    "body": "GuardianPatch",
+    "result": "Guardian",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": "Nombre del contacto; no cambia vínculo, cuenta ni contacto verificado por este endpoint."
+  },
+  {
+    "method": "get",
+    "path": "/guardian-links",
+    "id": "listGuardianLinks",
+    "requirements": [
+      "RF-FAM-01"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "GuardianLinkPage",
+    "status": 200,
+    "query": [
+      "studentId",
+      "guardianId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/gate/entries/{id}",
+    "id": "getGateEntry",
+    "requirements": [
+      "RF-GAT-04"
+    ],
+    "permission": "GATE_OR_TUTOR_OR_CURRENT_GUARDIAN_SCOPE",
+    "body": null,
+    "result": "AttendanceRecord",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/class/results/{id}",
+    "id": "getClassResult",
+    "requirements": [
+      "RF-CLA-04"
+    ],
+    "permission": "CLASS_OR_CURRENT_GUARDIAN_SCOPE",
+    "body": null,
+    "result": "AttendanceRecord",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/class/transfers/{id}/cancel",
+    "id": "cancelTransfer",
+    "requirements": [
+      "RF-CLA-10"
+    ],
+    "permission": "REQUESTER_OR_ADMIN",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/exemptions",
+    "id": "listExemptions",
+    "requirements": [
+      "RF-COR-03"
+    ],
+    "permission": "ADMIN_OR_CLASS_TUTOR",
+    "body": null,
+    "result": "ExemptionPage",
+    "status": 200,
+    "query": [
+      "studentId",
+      "from",
+      "to",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/exemptions/{id}/revoke",
+    "id": "revokeExemption",
+    "requirements": [
+      "RF-COR-03"
+    ],
+    "permission": "ADMIN_OR_CLASS_TUTOR",
+    "body": "VersionedReason",
+    "result": "Ack",
+    "status": 200,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/reports/attendance",
+    "id": "getReportDetail",
+    "requirements": [
+      "RF-REP-02"
+    ],
+    "permission": "ADMIN_OR_TUTOR_SCOPE",
+    "body": null,
+    "result": "DailyHistoryPage",
+    "status": 200,
+    "query": [
+      "from",
+      "to",
+      "sectionId",
+      "studentId",
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/privacy-requests",
+    "id": "listPrivacyRequests",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN_OR_REQUESTER",
+    "body": null,
+    "result": "PrivacyRequestPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "get",
+    "path": "/retention/policies",
+    "id": "listRetentionPolicies",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN",
+    "body": null,
+    "result": "RetentionPolicyPage",
+    "status": 200,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  },
+  {
+    "method": "post",
+    "path": "/retention/policies",
+    "id": "createRetentionPolicy",
+    "requirements": [
+      "RF-OPS-06"
+    ],
+    "permission": "ADMIN_MFA",
+    "body": "RetentionPolicyInput",
+    "result": "RetentionPolicy",
+    "status": 201,
+    "query": [],
+    "public": false,
+    "service": false,
+    "business": true,
+    "description": ""
+  }
+]

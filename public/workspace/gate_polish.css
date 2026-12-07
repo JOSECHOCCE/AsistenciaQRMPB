@@ -1,0 +1,328 @@
+/* ==========================================================================
+   T3 · Control de Puerta — Cabina de Verificación Editorial (CONTROL_STAFF)
+   Elevates ST-12 into a focused, low-noise high-precision arrival desk.
+   ========================================================================== */
+
+.gate-module {
+  margin-top: 4px;
+}
+
+/* Tailored compact rhythm when CONTROL_STAFF is focused solely on Gate */
+.workspace[data-role='CONTROL_STAFF'] .page-heading {
+  margin-bottom: 16px;
+}
+
+.gate-top-strip {
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.gate-module .net-pill,
+.gate-module .day-state-pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gate-module .day-state-pill.is-open {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.gate-module .day-state-pill.is-closing {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.gate-module .day-state-pill.is-closed {
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+.gate-channels-bar {
+  padding: 6px 13px;
+  border-color: var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-size: 12px;
+}
+
+/* Precision Station Control Bar — compact, single-border, zero clutter */
+.gate-station-bar {
+  padding: 16px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gate-module .station-controls {
+  gap: 12px;
+}
+
+.gate-module .form-field {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  gap: 5px;
+}
+
+.gate-module .station-schedule-strip {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gate-module .schedule-meta {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.gate-module .schedule-item .icon {
+  color: var(--wine);
+}
+
+/* Segmented Mode Tabs matching design_system.css */
+.gate-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-subtle);
+}
+
+.gate-mode-tab {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gate-mode-tab:hover:not(.is-active) {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.gate-mode-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--wine);
+  font-weight: 600;
+  border-color: rgba(122, 36, 58, 0.12);
+  box-shadow: var(--shadow-active-tab);
+}
+
+/* Split Console: Precision Optical Chamber + Editorial Identity Desk */
+.gate-console-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  gap: 20px;
+}
+
+.optical-chamber {
+  border-radius: 16px;
+  border: 1px solid rgba(232, 180, 154, 0.16);
+  background: linear-gradient(158deg, #1d0f14 0%, #12090c 58%, #251219 100%);
+  box-shadow: 0 24px 48px -28px rgba(24, 9, 14, 0.6);
+}
+
+.chamber-topbar {
+  padding: 13px 18px;
+  background: rgba(255, 247, 241, 0.03);
+  border-bottom: 1px solid rgba(232, 180, 154, 0.12);
+}
+
+.chamber-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.chamber-privacy {
+  font-size: 11.5px;
+  color: rgba(232, 180, 154, 0.85);
+}
+
+.viewfinder-stage {
+  min-height: 370px;
+  background: radial-gradient(circle at 50% 48%, rgba(122, 36, 58, 0.24) 0%, rgba(15, 8, 11, 0.96) 72%);
+}
+
+.viewfinder-overlay {
+  max-width: 330px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(22, 12, 16, 0.86);
+  border: 1px solid rgba(232, 180, 154, 0.22);
+}
+
+.viewfinder-overlay h2 {
+  font: 500 18px/1.25 var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.viewfinder-overlay p {
+  font-size: 12.5px;
+  color: rgba(240, 217, 206, 0.85);
+}
+
+.chamber-footer {
+  padding: 12px 18px 14px;
+  background: rgba(255, 247, 241, 0.025);
+  border-top: 1px solid rgba(232, 180, 154, 0.12);
+}
+
+.chamber-hardware-form input {
+  min-height: 38px;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(232, 180, 154, 0.25);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.chamber-hardware-form input:focus-visible {
+  border-color: var(--peach);
+  box-shadow: 0 0 0 3px rgba(232, 180, 154, 0.2);
+}
+
+.chamber-hardware-form button {
+  min-height: 38px;
+  background: rgba(232, 180, 154, 0.18);
+  border-color: rgba(232, 180, 154, 0.34);
+  transition: background-color var(--dur-fast);
+}
+
+.chamber-hardware-form button:hover {
+  background: rgba(232, 180, 154, 0.28);
+}
+
+/* Verification Desk — zero nested boxes, crisp editorial typography */
+.verification-desk {
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  padding: 24px 26px;
+}
+
+.desk-idle-header h2 {
+  font: 500 22px/1.2 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.desk-idle-header p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* Replace boxed inner card with crisp architectural hairlines */
+.desk-guarantees {
+  padding: 14px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 12px;
+}
+
+.desk-guarantees dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wine);
+}
+
+.desk-guarantees dd {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.recent-arrivals {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.recent-header h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.recent-count {
+  background: var(--wine-soft);
+  border-color: var(--wine-border);
+  color: var(--wine);
+}
+
+.recent-list {
+  gap: 0;
+}
+
+.recent-item {
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+.recent-item:last-child {
+  border-bottom: 0;
+}
+
+/* Frozen 30s Identity Verification Sheet */
+.identity-sheet {
+  grid-template-columns: 132px minmax(0, 1fr);
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+}
+
+.identity-photo-box {
+  border-radius: 11px;
+  border-color: var(--border-default);
+}
+
+.identity-name,
+.identity-sheet h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.desk-preview .button.primary {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+/* Gate History / Exceptions Table */
+.gate-module table {
+  border-collapse: collapse;
+}
+.gate-module thead th {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.gate-module tbody tr:hover td {
+  background: var(--bg-tint);
+}

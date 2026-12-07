@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema institucional de control de asistencia por portería y Portal familiar de la I.E.P. María Parado de Bellido — Ayacucho." />
+  <meta name="theme-color" content="#E8B49A" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1B3E' stroke='%23D97706' stroke-width='4'/%3E%3Cpath d='M32 6 L58 6 L58 58 L32 58 Z' fill='%23881337'/%3E%3Ctext x='32' y='40' font-size='20' font-weight='700' text-anchor='middle' fill='%23FDE68A' font-family='Georgia'%3EMPB%3C/text%3E%3C/svg%3E" />
+  <title>I.E.P. María Parado de Bellido — Sistema Institucional de Asistencia y Portal Familiar</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <!-- Three.js WebGL -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            pearl: '#E8B49A',
+            ivory: '#FFF7F1',
+            stoneBorder: '#D8B3A0',
+            navy: '#2C2320',
+            royal: '#623844',
+            crimson: '#7A243A',
+            crimsonLight: '#8C2E46',
+            terracotta: '#B85332',
+            gold: '#A85B35'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #E8B49A;
+      color: #0D1B3E;
+      overflow-x: hidden;
+    }
+
+    .bg-institutional-pattern {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(13, 27, 62, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(136, 19, 55, 0.03) 1px, transparent 1px);
+    }
+
+    .glass-header {
+      background: rgba(250, 247, 240, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(13, 27, 62, 0.1);
+      box-shadow: 0 10px 30px -10px rgba(13, 27, 62, 0.08);
+      transition: all 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+    }
+
+    .glass-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 40px -14px rgba(13, 27, 62, 0.18);
+    }
+
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transform: translateX(-120%) skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: transform 0.8s;
+    }
+
+    .btn-shine:hover::after {
+      transform: translateX(120%) skewX(-20deg);
+    }
+
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(136, 19, 55, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(136, 19, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(136, 19, 55, 0); }
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0D1B3E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      color: #fff;
+    }
+
+    #preloader .crest {
+      width: 86px;
+      height: 86px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0D1B3E 50%, #881337 50%);
+      border: 2px solid #FDE68A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 0 60px rgba(217, 119, 6, 0.45);
+    }
+
+    #preloader .crest i {
+      display: block;
+      width: 34px;
+      height: 3px;
+      background: #D97706;
+      margin-top: 5px;
+    }
+
+    #preloader .track {
+      width: 220px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    #preloader .track span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #FDE68A, #ffffff);
+    }
+
+    .aurora {
+      position: absolute;
+      inset: -10% -5% auto -5%;
+      height: 620px;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+      filter: blur(70px);
+      opacity: 0.85;
+    }
+
+    .aurora i {
+      position: absolute;
+      border-radius: 50%;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .aurora i:nth-child(1) {
+      width: 420px;
+      height: 420px;
+      left: 6%;
+      top: 6%;
+      background: rgba(136, 19, 55, 0.14);
+    }
+
+    .aurora i:nth-child(2) {
+      width: 480px;
+      height: 480px;
+      right: 4%;
+      top: 0;
+      background: rgba(13, 27, 62, 0.14);
+      animation-delay: -6s;
+    }
+
+    .aurora i:nth-child(3) {
+      width: 320px;
+      height: 320px;
+      left: 42%;
+      top: 42%;
+      background: rgba(217, 119, 6, 0.14);
+      animation-delay: -11s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(60px, 40px) scale(1.18); }
+    }
+
+    .word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.08em;
+    }
+
+    .word > b {
+      display: inline-block;
+      font-weight: inherit;
+      will-change: transform;
+    }
+
+    .marquee {
+      display: flex;
+      gap: 56px;
+      width: max-content;
+      animation: marq 38s linear infinite;
+    }
+
+    .marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marq {
+      to { transform: translateX(-50%); }
+    }
+
+
+    #cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 380px;
+      height: 380px;
+      margin: -190px 0 0 -190px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle, rgba(136, 19, 55, 0.06), transparent 65%);
+      transition: opacity 0.4s;
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* Local adjustments to the retained layout. */
+    section[id] { scroll-margin-top: 120px; }
+    #scroll-progress { transform-origin: 0% 50%; }
+    #site-header #glass-bar { gap: 18px; }
+    #site-header > div > a > div:first-child { flex-shrink: 0; }
+    @media (max-width: 640px) {
+      #site-header .font-serif.block { font-size: 13px; }
+      #site-header #glass-bar { gap: 8px; padding-left: 12px; padding-right: 12px; }
+      #site-header button { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+    }
+
+  </style>
+
+  <style id="review-palette-motion">
+    :root { --page-ink: #2C2320; --page-copy: #49362F; --page-muted: #59443C; --page-accent: #7A243A; --page-surface: #FFFCF9; --page-border: #D8B3A0; }
+    body { color: var(--page-ink); background-color: #E8B49A; }
+    section[id] { overflow-x: clip; }
+    body .text-navy { color: var(--page-ink); }
+    body .text-slate-700 { color: var(--page-copy); }
+    body .text-slate-600, body .text-slate-500, body .text-slate-400 { color: var(--page-muted); }
+    body .text-royal { color: #623844; }
+    body .text-gold { color: #753A23; }
+    body .bg-white { background-color: var(--page-surface); }
+    body .bg-ivory { background-color: #FFF7F1; }
+    .glass-header { background: rgba(255,252,249,.95); border-color: #D8B3A0; }
+    .glass-header.is-scrolled { background: rgba(255,252,249,.98); }
+    #site-header button { background-color: var(--page-accent); color: white; }
+    #site-header button:hover { background-color: #642033; }
+    .bg-institutional-pattern { background-image: linear-gradient(to right,rgba(70,41,27,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(70,41,27,.025) 1px,transparent 1px); }
+    .aurora i:nth-child(1) { background: rgba(122,36,58,.12); }
+    .aurora { left: 0; right: 0; width: 100%; }
+    .aurora i:nth-child(2) { background: rgba(128,65,39,.12); }
+    .aurora i:nth-child(3) { background: rgba(255,238,215,.25); }
+    .marquee { animation-duration: 29s; }
+    @media (max-width: 639px) {
+      #site-header #glass-bar { padding: 11px 12px; gap: 8px; }
+      #site-header #glass-bar > a { flex: 1; gap: 8px; }
+      #site-header #glass-bar > a > div:first-child { width: 35px; height: 35px; }
+      #site-header .font-serif.block { font-size: 12px; line-height: 1.25; }
+      #site-header #glass-bar > a > div:last-child > span:last-child { display: none; }
+      #site-header button { padding: 10px; font-size: 10px; white-space: nowrap; }
+      #site-header button span:last-child { display: none; }
+      #pill-shift-0, #pill-shift-1 { white-space: normal; font-size: 9px; padding: 8px 10px; }
+      .hero-anim-right .pointer-events-none.absolute.bottom-5 { max-width: 100%; }
+    }
+  </style>
+  <link rel="stylesheet" href="/landing/gate-demo.css?v=7abdd42e17d3">
+  <link rel="stylesheet" href="/landing/arrival-roles.css">
+</head>
+<body class="font-sans antialiased selection:bg-crimson selection:text-white">
+
+  <div id="preloader" aria-hidden="true">
+    <div class="crest">MPB<i></i></div>
+    <div style="font-family:Fraunces,Georgia,serif;font-size:20px">I.E.P. María Parado de Bellido · Ayacucho</div>
+    <div class="track"><span></span></div>
+  </div>
+
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- BARRA DE PROGRESO DE LECTURA SUPERIOR -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson via-gold to-royal z-[80] scale-x-0"></div>
+
+  <!-- HALOS DE LUZ CÁLIDA SUAVE DE FONDO -->
+  <div class="pointer-events-none fixed -top-48 -left-48 w-[580px] h-[580px] rounded-full bg-amber-700/[0.05] blur-[130px]"></div>
+  <div class="pointer-events-none fixed top-20 right-[-10%] w-[520px] h-[520px] rounded-full bg-rose-900/[0.05] blur-[130px]"></div>
+
+  <div class="bg-institutional-pattern relative z-10">
+
+    <!-- =================================================================== -->
+    <!-- CABECERA INSTITUCIONAL                                              -->
+    <!-- =================================================================== -->
+    <header id="site-header" class="sticky top-4 z-50 max-w-7xl mx-auto px-4 sm:px-8">
+      <div id="glass-bar" class="glass-header rounded-2xl px-5 sm:px-6 py-3.5 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3.5 min-w-0">
+          <!-- Escudo Institucional con los colores reales de Ayacucho (Azul Real, Rojo, Blanco y Dorado) -->
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy via-crimson to-gold p-[2px] shadow-md">
+            <div class="w-full h-full bg-white rounded-[9px] flex flex-col items-center justify-center">
+              <span class="font-serif font-bold text-xs leading-none text-navy">MPB</span>
+              <span class="w-5 h-0.5 bg-gold mt-0.5"></span>
+            </div>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-base sm:text-lg tracking-tight text-navy block leading-tight">
+              I.E.P. María Parado de Bellido
+            </span>
+            <span class="text-[11px] text-slate-600 font-medium block">
+              Ayacucho · Asistencia Escolar
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-xs font-medium whitespace-nowrap text-slate-700">
+          <a href="#como-funciona" class="hover:text-crimson transition font-semibold">Cómo funciona</a>
+          <a href="#ingreso-por-rol" class="hover:text-crimson transition">Ingreso por rol</a>
+          <a href="#vida-escolar" class="hover:text-crimson transition">Nuestra institución</a>
+          <a href="#sin-carne" class="hover:text-crimson transition">Ingreso sin carné</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/login" class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy hover:bg-crimson text-white font-semibold text-xs sm:text-sm transition shadow-md">
+            <span>Iniciar Sesión</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO INSTITUCIONAL + CARNET 3D OFICIAL DE UNA SOLA CARA          -->
+    <!-- =================================================================== -->
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Columna Izquierda: Presentación Oficial del Colegio -->
+        <div class="lg:col-span-6 space-y-6 hero-anim-left">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-50/90 border border-amber-300/80 text-xs text-crimson font-semibold">
+            <span class="w-2 h-2 rounded-full bg-crimson pulse-dot"></span>
+            <span>Año Escolar 2026 · Nivel Primaria (Mañana) y Secundaria (Tarde)</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] text-navy">
+            Puntualidad, orden y tranquilidad para <span class="text-crimson">nuestras familias.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-700 max-w-xl leading-relaxed">
+            La plataforma institucional de la <strong>I.E.P. María Parado de Bellido</strong> registra el ingreso por portería y permite a las familias consultar la hora y el estado de la llegada.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="/login" class="btn-shine inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-crimson hover:bg-crimsonLight text-white font-semibold text-sm sm:text-base shadow-lg shadow-crimson/20 transition">
+              <span>Ingresar al Sistema Institucional</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <a href="#como-funciona" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-stone-50 border border-stoneBorder text-navy font-semibold text-sm sm:text-base shadow-sm transition">
+              <span>Ver cómo funciona</span>
+              <span class="text-crimson">↓</span>
+            </a>
+          </div>
+
+          <!-- Resumen Institucional -->
+          <div class="pt-5 border-t border-stoneBorder grid grid-cols-3 gap-6 max-w-lg">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-navy"><span data-count="800">800</span>+</p>
+              <p class="text-xs text-slate-600 mt-0.5">Estudiantes matriculados (ambos turnos)</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-crimson"><span data-count="40">40</span></p>
+              <p class="text-xs text-slate-600 mt-0.5">Secciones en ambos turnos</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-royal"><span data-count="100">100</span>%</p>
+              <p class="text-xs text-slate-600 mt-0.5">Control de puerta</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: CARNET 3D APROBADO (CON LÁSER EN EL QR, SIN LUZ BLANCA) -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center hero-anim-right">
+          <div class="relative w-full h-[380px] sm:h-[430px] flex items-center justify-center">
+            <div id="threejs-card-stage" class="w-full h-full cursor-pointer relative z-20" title="Mueve el cursor para apreciar el relieve del carnet oficial"></div>
+            <div class="pointer-events-none absolute bottom-5 w-80 h-8 rounded-full bg-navy/15 blur-xl"></div>
+          </div>
+
+          <div class="relative z-30 inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white border border-stoneBorder shadow-sm text-xs mt-2">
+            <button id="pill-shift-0" onclick="switchCredentialShift(0)" class="px-4 py-2 rounded-full bg-navy text-white font-semibold transition">
+              Nivel Primaria · Turno Mañana
+            </button>
+            <button id="pill-shift-1" onclick="switchCredentialShift(1)" class="px-4 py-2 rounded-full text-slate-700 hover:text-navy font-medium transition">
+              Nivel Secundaria · Turno Tarde
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. CINTA DE CAPACIDADES + CENTRO DE CONTROL EN PERSPECTIVA 3D       -->
+    <!-- =================================================================== -->
+    <section class="border-y border-stoneBorder bg-ivory/90 py-5 overflow-hidden" aria-label="Capacidades del sistema">
+      <div class="marquee">
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Registro de portería en tiempo real</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-navy"></span>Portal familiar desde el celular</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Justificaciones con documentos adjuntos</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Carnets oficiales con código QR</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-navy"></span>Reportes en PDF y CSV</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Ley N.º 29733 de Protección de Datos</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Horarios por turno: Primaria y Secundaria</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Registro de portería en tiempo real</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-navy"></span>Portal familiar desde el celular</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Justificaciones con documentos adjuntos</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Carnets oficiales con código QR</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-navy"></span>Reportes en PDF y CSV</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Ley N.º 29733 de Protección de Datos</span>
+        <span class="flex items-center gap-3 text-sm font-semibold text-slate-600 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Horarios por turno: Primaria y Secundaria</span>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- 3. CÓMO FUNCIONA · CONTROL DE PUERTA                               -->
+    <!-- =================================================================== -->
+    <section id="como-funciona" class="gate-demo" data-gate-demo aria-labelledby="gate-demo-title">
+      <div class="gate-demo__layout">
+        <div class="gate-demo__intro">
+          <h2 id="gate-demo-title" class="gate-demo__title">Así se registra<br>un ingreso</h2>
+          <p class="gate-demo__lead">Prueba el control de puerta con un carné de muestra.</p>
+
+          <div class="gate-demo__steps" role="tablist" aria-label="Pasos de la demostración" aria-orientation="vertical">
+            <button type="button" class="gate-demo__step" id="gate-demo-tab-escanear" role="tab" aria-selected="true" aria-controls="gate-demo-panel-escanear">
+              <strong>Escanear carné</strong>
+              <span>Acerca el QR escolar al lector.</span>
+              <img src="/landing/gate-demo/active-step.svg" width="15" height="15" alt="">
+            </button>
+            <button type="button" class="gate-demo__step" id="gate-demo-tab-verificar" role="tab" aria-selected="false" aria-controls="gate-demo-panel-verificar" tabindex="-1">
+              <strong>Verificar estudiante</strong>
+              <span>Revisa la identidad, la sección y el turno.</span>
+              <img src="/landing/gate-demo/active-step.svg" width="15" height="15" alt="">
+            </button>
+            <button type="button" class="gate-demo__step" id="gate-demo-tab-confirmar" role="tab" aria-selected="false" aria-controls="gate-demo-panel-confirmar" tabindex="-1">
+              <strong>Confirmar ingreso</strong>
+              <span>Guarda la hora y prepara el próximo escaneo.</span>
+              <img src="/landing/gate-demo/active-step.svg" width="15" height="15" alt="">
+            </button>
+          </div>
+
+          <div class="gate-demo__intro-action">
+            <button type="button" class="gate-demo__action" data-gate-demo-action="open">
+              <span data-gate-demo-label>Probar un ingreso</span>
+              <img src="/landing/gate-demo/arrow-light.svg" width="16" height="16" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="gate-demo__stage">
+          <img src="/landing/gate-demo/stage-light.svg" width="606" height="606" alt="" class="gate-demo__stage-glow">
+          <img src="/landing/gate-demo/stage-shadow.svg" width="398" height="40" alt="" class="gate-demo__stage-shadow">
+          <div class="gate-demo__device">
+            <div class="gate-demo__screen">
+              <div class="gate-demo__status" aria-hidden="true">
+                <span data-gate-demo-clock>7:21</span>
+                <span class="gate-demo__sensor">
+                  <img src="/landing/gate-demo/lens.svg" width="8" height="8" alt="" class="gate-demo__lens">
+                  <img src="/landing/gate-demo/lens-reflection.svg" width="3" height="3" alt="" class="gate-demo__lens-reflection">
+                </span>
+                <span class="gate-demo__signals"><span class="gate-demo__bars"></span>5G<span class="gate-demo__battery"></span></span>
+              </div>
+
+              <div class="gate-demo__app-head">
+                <p>Control de puerta</p>
+                <div class="gate-demo__reception">
+                  <span>Primaria · Mañana</span>
+                  <span class="gate-demo__badge">Recepción abierta</span>
+                </div>
+              </div>
+
+              <div class="gate-demo__viewport">
+                <div class="gate-demo__track">
+                  <div class="gate-demo__panel" id="gate-demo-panel-escanear" role="tabpanel" aria-labelledby="gate-demo-tab-escanear">
+                    <h3>Escanear carné</h3>
+                    <p class="gate-demo__hint">Alinea el QR dentro del visor.</p>
+                    <div class="gate-demo__camera" aria-hidden="true">
+                      <img src="/landing/gate-demo/camera-light.svg" width="286" height="228" alt="" class="gate-demo__camera-glow">
+                      <div class="gate-demo__specimen">
+                        <span><strong>CARNÉ ESCOLAR</strong><small>Muestra 01</small><i></i></span>
+                        <span class="gate-demo__qr"><img src="/landing/gate-demo/qr.svg" width="66" height="66" alt=""></span>
+                      </div>
+                      <div class="gate-demo__target"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <button type="button" class="gate-demo__action" data-gate-demo-action="advance">
+                      <span data-gate-demo-label>Escanear carné</span>
+                      <img src="/landing/gate-demo/arrow-light.svg" width="16" height="16" alt="">
+                    </button>
+                    <div class="gate-demo__recent">
+                      <h4>Ingresos recientes</h4>
+                      <p data-gate-demo-no-records>Aún no hay ingresos en esta demo.</p>
+                      <ul data-gate-demo-recent aria-label="Ingresos recientes al escanear"></ul>
+                    </div>
+                  </div>
+
+                  <div class="gate-demo__panel" id="gate-demo-panel-verificar" role="tabpanel" aria-labelledby="gate-demo-tab-verificar" aria-hidden="true" inert>
+                    <h3>Verificar estudiante</h3>
+                    <p class="gate-demo__hint">Revisa los datos del carné.</p>
+
+                    <div class="gate-demo__identity">
+                      <div class="gate-demo__identity-head">
+                        <span class="gate-demo__avatar" aria-hidden="true">
+                          <img src="/landing/gate-demo/avatar.svg" width="43" height="43" alt="">
+                          <span data-gate-demo-initials>VR</span>
+                        </span>
+                        <div>
+                          <p class="gate-demo__identity-name" data-gate-demo-name>Valeria Ramos</p>
+                          <p class="gate-demo__identity-level">Primaria</p>
+                        </div>
+                      </div>
+                      <dl>
+                        <div><dt>Sección</dt><dd data-gate-demo-section>3.º A</dd></div>
+                        <div><dt>Turno</dt><dd>Mañana</dd></div>
+                      </dl>
+                      <span class="gate-demo__badge">Carné verificado</span>
+                    </div>
+                    <button type="button" class="gate-demo__action" data-gate-demo-action="advance">
+                      <span data-gate-demo-label>Confirmar ingreso</span>
+                      <img src="/landing/gate-demo/arrow-light.svg" width="16" height="16" alt="">
+                    </button>
+                    <button type="button" class="gate-demo__action gate-demo__action--outline" data-gate-demo-action="back">
+                      <span data-gate-demo-label>Volver a escanear</span>
+                      <img src="/landing/gate-demo/back.svg" width="16" height="16" alt="">
+                    </button>
+                    <div class="gate-demo__recent">
+                      <h4>Ingresos recientes</h4>
+                      <p data-gate-demo-no-records>Aún no hay ingresos en esta demo.</p>
+                      <ul data-gate-demo-recent aria-label="Ingresos recientes al verificar"></ul>
+                    </div>
+                  </div>
+
+                  <div class="gate-demo__panel" id="gate-demo-panel-confirmar" role="tabpanel" aria-labelledby="gate-demo-tab-confirmar" aria-hidden="true" inert>
+                    <div class="gate-demo__confirmed">
+                      <span class="gate-demo__confirmation-icon" aria-hidden="true">
+                        <img src="/landing/gate-demo/success-background.svg" width="35" height="35" alt="">
+                        <img src="/landing/gate-demo/success.svg" width="17" height="17" alt="">
+                      </span>
+                      <div>
+                        <strong>Ingreso confirmado</strong>
+                        <p data-gate-demo-summary>Valeria Ramos · 07:21</p>
+                      </div>
+                    </div>
+
+                    <div class="gate-demo__ready">
+                      <h3>Lector listo</h3>
+                      <p class="gate-demo__hint">Enfoca el siguiente carné.</p>
+                    </div>
+                    <div class="gate-demo__camera gate-demo__camera--compact" aria-hidden="true">
+                      <div class="gate-demo__camera-frame" data-gate-demo-next-card>
+                        <img src="/landing/gate-demo/camera-light-small.svg" width="286" height="119" alt="" class="gate-demo__camera-glow">
+                        <div class="gate-demo__specimen">
+                          <span><strong>CARNÉ ESCOLAR</strong><small>Muestra 02</small><i></i></span>
+                          <span class="gate-demo__qr"><img src="/landing/gate-demo/qr-small.svg" width="42" height="42" alt=""></span>
+                        </div>
+                        <div class="gate-demo__target"><i></i><i></i><i></i><i></i></div>
+                      </div>
+                      <img src="/landing/gate-demo/camera-empty.svg" width="286" height="119" alt="" class="gate-demo__camera-empty" data-gate-demo-empty-camera hidden>
+                    </div>
+                    <button type="button" class="gate-demo__action" data-gate-demo-action="advance">
+                      <span data-gate-demo-label>Escanear siguiente</span>
+                      <img src="/landing/gate-demo/arrow-light.svg" width="16" height="16" alt="">
+                    </button>
+                    <div class="gate-demo__recent">
+                      <h4>Ingresos recientes</h4>
+                      <p data-gate-demo-no-records>Aún no hay ingresos en esta demo.</p>
+                      <ul data-gate-demo-recent aria-label="Ingresos recientes tras confirmar"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="gate-demo__home" aria-hidden="true"></div>
+            </div>
+            <div class="gate-demo__glass" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="gate-demo__announcement" data-gate-demo-announcement role="status"></p>
+      <template>
+        <li class="gate-demo__record">
+          <span class="gate-demo__record-icon" aria-hidden="true">
+            <img src="/landing/gate-demo/record-background.svg" width="21" height="21" alt="">
+            <img src="/landing/gate-demo/record-check.svg" width="11" height="11" alt="">
+          </span>
+          <span data-gate-demo-name></span>
+          <time></time>
+        </li>
+      </template>
+    </section>
+
+
+    <section id="ingreso-por-rol" class="arrival-roles max-w-7xl mx-auto px-4 sm:px-8" aria-labelledby="arrival-heading" data-arrival-roles>
+      <h2 id="arrival-heading" class="arrival-heading">El ingreso desde cada rol</h2>
+      <p class="arrival-lead">El estudiante presenta su carné. Una vez confirmado, el ingreso queda disponible para su familia.</p>
+
+      <div class="arrival-roles__navigation">
+        <div class="arrival-roles__tabs" role="tablist" aria-label="Vistas del control de puerta">
+          <button type="button" id="arrival-tab-gate" role="tab" aria-selected="false" aria-controls="arrival-panel-gate" tabindex="-1">Portería</button>
+          <button type="button" id="arrival-tab-family" role="tab" aria-selected="true" aria-controls="arrival-panel-family">Familias</button>
+          <button type="button" id="arrival-tab-direction" role="tab" aria-selected="false" aria-controls="arrival-panel-direction" tabindex="-1">Dirección</button>
+        </div>
+      </div>
+
+      <div id="arrival-panel-gate" class="arrival-role" role="tabpanel" aria-labelledby="arrival-tab-gate" hidden>
+        <div class="arrival-role__copy">
+          <h3>Verificar y registrar</h3>
+          <p>Portería revisa que el carné corresponda al estudiante y confirma el ingreso. El registro aparece en la lista de ingresos recientes.</p>
+          <button type="button" class="arrival-action" data-arrival-confirm aria-controls="arrival-gate-result">Ver ingreso confirmado</button>
+          <p class="arrival-role__note">Los docentes autorizados también pueden operar Puerta.</p>
+        </div>
+        <div class="arrival-gate" data-arrival-gate>
+          <div class="arrival-gate__scene" aria-hidden="true">
+            <img class="arrival-gate__entrance" src="/landing/arrival/gate.png" width="373" height="222" alt="">
+            <img class="arrival-gate__credential" src="/landing/arrival/credential.png" width="189" height="139" alt="">
+          </div>
+          <div id="arrival-gate-result" class="arrival-gate__record">
+            <img src="/landing/arrival/confirmed.svg" width="30" height="30" alt="">
+            <strong>Valeria Ramos · 3.º A</strong>
+            <span data-arrival-gate-status aria-live="polite">Identidad por verificar</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="arrival-panel-family" class="arrival-role" role="tabpanel" aria-labelledby="arrival-tab-family">
+        <div class="arrival-role__copy">
+          <h3>Consultar la llegada</h3>
+          <p>En Hoy del Portal familiar, el apoderado puede consultar la hora y el estado del ingreso del estudiante vinculado.</p>
+          <button type="button" class="arrival-action" data-arrival-family-toggle aria-expanded="false" aria-controls="arrival-family-detail">Ver detalle del ingreso</button>
+        </div>
+        <div class="arrival-family" data-arrival-family>
+          <img class="arrival-family__clock" src="/landing/arrival/clock.svg" width="172" height="172" alt="">
+          <div class="arrival-family__sheet">
+            <p class="arrival-family__portal">Hoy · Portal familiar</p>
+            <p class="arrival-family__name">Valeria Ramos</p>
+            <p class="arrival-family__section">3.º A · Primaria</p>
+            <div class="arrival-family__record">
+              <time datetime="07:21" aria-label="Hora de ingreso: 07:21">07:21</time>
+              <span><img src="/landing/arrival/confirmed.svg" width="30" height="30" alt=""> A tiempo</span>
+            </div>
+            <div id="arrival-family-detail" class="arrival-family__detail" aria-hidden="true">
+              <div>
+                <p><strong>Ingreso por Puerta</strong></p>
+                <time datetime="2026-12-01">Martes 1 de diciembre de 2026</time>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="arrival-panel-direction" class="arrival-role" role="tabpanel" aria-labelledby="arrival-tab-direction" hidden>
+        <div class="arrival-role__copy">
+          <h3>Seguir el turno</h3>
+          <p>Consulta cuántos estudiantes ingresaron a tiempo, cuántos llegaron tarde y cuántos están por registrar.</p>
+          <button type="button" class="arrival-action" data-arrival-grades-toggle aria-expanded="false" aria-controls="arrival-grade-detail">Ver detalle por grado</button>
+        </div>
+        <div class="arrival-direction">
+          <div class="arrival-direction__top">
+            <strong data-arrival-level>Primaria</strong>
+            <div class="arrival-shifts" role="group" aria-label="Turno escolar">
+              <button type="button" data-arrival-shift="morning" aria-pressed="true">Mañana</button>
+              <button type="button" data-arrival-shift="afternoon" aria-pressed="false">Tarde</button>
+            </div>
+          </div>
+          <div class="arrival-direction__total" aria-live="polite" aria-atomic="true">
+            <strong data-arrival-total>164 de 178</strong>
+            <span>ingresos registrados</span>
+          </div>
+          <dl class="arrival-chart">
+            <div class="arrival-chart__row" data-arrival-metric="onTime" style="--bar-width:88.202%">
+              <dt>A tiempo</dt>
+              <dd><span class="arrival-chart__track" aria-hidden="true"></span><span data-arrival-count>157</span></dd>
+            </div>
+            <div class="arrival-chart__row" data-arrival-metric="late" style="--bar-width:3.933%">
+              <dt>Tardanzas</dt>
+              <dd><span class="arrival-chart__track" aria-hidden="true"></span><span data-arrival-count>7</span></dd>
+            </div>
+            <div class="arrival-chart__row" data-arrival-metric="pending" style="--bar-width:7.865%">
+              <dt>Por registrar</dt>
+              <dd><span class="arrival-chart__track" aria-hidden="true"></span><span data-arrival-count>14</span></dd>
+            </div>
+          </dl>
+        </div>
+        <div id="arrival-grade-detail" class="arrival-grades" hidden>
+          <h4 data-arrival-grades-title>Ingresos por grado · Mañana</h4>
+          <div class="arrival-grades__row arrival-grades__columns" aria-hidden="true">
+            <span>Grado</span><span>Ingresos</span><span>Tardanzas</span><span>Por registrar</span>
+          </div>
+          <div data-arrival-grades></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vida-escolar" class="arrival-entrance max-w-7xl mx-auto px-4 sm:px-8" aria-labelledby="arrival-entrance-heading">
+      <div class="arrival-entrance__layout">
+        <figure class="arrival-entrance__photo">
+          <img src="/landing/unnamed.webp" width="287" height="510" loading="lazy" decoding="async" alt="Portón principal de la I.E.P. María Parado de Bellido">
+          <figcaption>Puerta principal · Ayacucho</figcaption>
+        </figure>
+        <div class="arrival-entrance__copy">
+          <h2 id="arrival-entrance-heading" class="arrival-heading">Entrada del colegio</h2>
+          <p>I.E.P. María Parado de Bellido · Ayacucho</p>
+          <div id="sin-carne" class="arrival-lookup">
+            <div>
+              <h3>¿Olvidó su carné?</h3>
+              <p>El personal busca al estudiante en el padrón, verifica sus datos y confirma el ingreso.</p>
+            </div>
+            <img src="/landing/arrival/lookup.png" width="266" height="186" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="arrival-footer max-w-7xl mx-auto px-4 sm:px-8">
+      <div>
+        <span>I.E.P. María Parado de Bellido</span>
+        <a href="/login">Iniciar sesión</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SCRIPTS COMPLETOS: CARNET 3D CON LÁSER QR + CÓMO FUNCIONA + GSAP    -->
+  <!-- =================================================================== -->
+  <script src="/landing/gate-demo.js" defer></script>
+  <script src="/landing/arrival-roles.js" defer></script>
+  <script>
+    // 1. Inicialización de Scroll Suave con Lenis + GSAP Ticker
+    const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof Lenis !== 'undefined' && !REDUCED) {
+      const lenis = new Lenis({
+        duration: 1.1,
+        smoothWheel: true
+      });
+      if (typeof ScrollTrigger !== 'undefined') {
+        lenis.on('scroll', ScrollTrigger.update);
+      }
+      if (typeof gsap !== 'undefined') {
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+    }
+
+    // 2. Datos de las Credenciales Oficiales (Primaria Mañana y Secundaria Tarde)
+    const credentials = [
+      {
+        levelBadge: 'NIVEL PRIMARIA · TURNO MAÑANA',
+        lastNames: 'QUISPE MENDOZA',
+        firstNames: 'Valeria Luciana',
+        gradeSection: '4.° Grado — Sección "B"',
+        code: '2026-0104',
+        dni: '74829103',
+        headerPrimary: '#881337',   // Carmesí Institucional
+        headerSecondary: '#0D1B3E', // Azul Real Ayacucho
+        accentColor: '#881337',
+        sweaterColor: '#881337',
+        hairColor: '#1E1B18'
+      },
+      {
+        levelBadge: 'NIVEL SECUNDARIA · TURNO TARDE',
+        lastNames: 'HUAMÁN ROJAS',
+        firstNames: 'Mateo Sebastián',
+        gradeSection: '3.° Año — Sección "A"',
+        code: '2026-0512',
+        dni: '76190422',
+        headerPrimary: '#0D1B3E',   // Azul Real Institucional
+        headerSecondary: '#1E3A8A', // Azul Cobalto
+        accentColor: '#1E3A8A',
+        sweaterColor: '#0D1B3E',
+        hairColor: '#18181B'
+      }
+    ];
+
+    let updateCardShift = null;
+
+    // 3. Escena Three.js: Carnet Físico de PVC de Una Sola Cara (Sin Reverso, Sin Arito, Con Láser en QR)
+    (function initSingleSidedInstitutionalCarnet() {
+      const container = document.getElementById('threejs-card-stage');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 560;
+      const height = container.clientHeight || 420;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 1000);
+      camera.position.set(0, 0, 8.2);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(width, height);
+      container.appendChild(renderer.domElement);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      dirLight.position.set(4, 6, 5);
+      scene.add(dirLight);
+
+      const cardGroup = new THREE.Group();
+      scene.add(cardGroup);
+
+      // Lienzo 2K (2048x1280) para la Única Cara Frontal del Carnet
+      const frontCanvas = document.createElement('canvas');
+      frontCanvas.width = 2048;
+      frontCanvas.height = 1280;
+      const ctx = frontCanvas.getContext('2d');
+
+      function rRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      // Dibujar Escudo Institucional inspirado en el emblema real de Ayacucho (Azul Real, Blanco/Rojo y Dorado)
+      function drawSchoolCrest(c, cx, cy, radius) {
+        c.save();
+        // Marco circular dorado exterior
+        c.beginPath();
+        c.arc(cx, cy, radius, 0, Math.PI * 2);
+        c.fillStyle = '#FEF3C7';
+        c.fill();
+        c.lineWidth = 6;
+        c.strokeStyle = '#D97706';
+        c.stroke();
+
+        // Mitad izquierda en Azul Real Profundo
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, radius - 9, Math.PI * 0.5, Math.PI * 1.5);
+        c.closePath();
+        c.fillStyle = '#0D1B3E';
+        c.fill();
+        c.restore();
+
+        // Mitad derecha en Carmesí / Blanco
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, radius - 9, -Math.PI * 0.5, Math.PI * 0.5);
+        c.closePath();
+        c.fillStyle = '#881337';
+        c.fill();
+        c.restore();
+
+        // Franja central dorada con siglas I.E.P. MPB
+        c.fillStyle = '#FFFFFF';
+        c.fillRect(cx - radius + 12, cy - 18, (radius - 12) * 2, 36);
+
+        c.fillStyle = '#0D1B3E';
+        c.font = 'bold 26px Georgia, serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('MPB', cx, cy + 1);
+        c.restore();
+      }
+
+      // Dibujar Retrato Estudiantil Ilustrado con Uniforme Escolar Formal
+      function drawStudentPortrait(c, x, y, w, h, data) {
+        c.save();
+        rRect(c, x, y, w, h, 32);
+        c.clip();
+
+        // Fondo de estudio fotográfico suave
+        const studioGrad = c.createLinearGradient(x, y, x, y + h);
+        studioGrad.addColorStop(0, '#E2E8F0');
+        studioGrad.addColorStop(1, '#CBD5E1');
+        c.fillStyle = studioGrad;
+        c.fillRect(x, y, w, h);
+
+        const cx = x + w / 2;
+
+        // Hombros / Chompa del uniforme escolar institucional
+        c.fillStyle = data.sweaterColor;
+        c.beginPath();
+        c.ellipse(cx, y + h + 30, w * 0.46, h * 0.38, 0, Math.PI, 0, false);
+        c.fill();
+
+        // Cuello de camisa escolar blanca y corbata
+        c.fillStyle = '#FFFFFF';
+        c.beginPath();
+        c.moveTo(cx - 55, y + h - 155);
+        c.lineTo(cx + 55, y + h - 155);
+        c.lineTo(cx, y + h - 65);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = '#0D1B3E';
+        c.beginPath();
+        c.moveTo(cx - 14, y + h - 125);
+        c.lineTo(cx + 14, y + h - 125);
+        c.lineTo(cx + 20, y + h - 20);
+        c.lineTo(cx - 20, y + h - 20);
+        c.closePath();
+        c.fill();
+
+        // Cuello y Rostro
+        c.fillStyle = '#F1C27D';
+        c.fillRect(cx - 32, y + 290, 64, 65);
+
+        c.beginPath();
+        c.arc(cx, y + 225, 88, 0, Math.PI * 2);
+        c.fill();
+
+        // Cabello bien peinado
+        c.fillStyle = data.hairColor;
+        c.beginPath();
+        c.arc(cx, y + 205, 92, Math.PI * 0.95, Math.PI * 2.05);
+        c.fill();
+
+        // Rasgos faciales serenos
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.arc(cx - 30, y + 220, 7, 0, Math.PI * 2);
+        c.arc(cx + 30, y + 220, 7, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#9A6B4C';
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(cx, y + 248, 22, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+
+        c.restore();
+
+        // Marco exterior elegante de la foto
+        c.strokeStyle = '#CBD5E1';
+        c.lineWidth = 6;
+        rRect(c, x, y, w, h, 32);
+        c.stroke();
+      }
+
+      function renderOfficialFront(data) {
+        ctx.clearRect(0, 0, 2048, 1280);
+        ctx.save();
+        rRect(ctx, 8, 8, 2032, 1264, 92);
+        ctx.clip();
+
+        // 1. Base de PVC Blanco Perlado / Marfil Institucional
+        const cardBg = ctx.createLinearGradient(0, 0, 2048, 1280);
+        cardBg.addColorStop(0, '#FFFFFF');
+        cardBg.addColorStop(0.6, '#FAF8F5');
+        cardBg.addColorStop(1, '#F3EFE6');
+        ctx.fillStyle = cardBg;
+        ctx.fillRect(0, 0, 2048, 1280);
+
+        // Ondas sutiles de seguridad en el fondo
+        ctx.strokeStyle = 'rgba(13, 27, 62, 0.03)';
+        ctx.lineWidth = 3;
+        for (let w = 0; w < 12; w++) {
+          ctx.beginPath();
+          for (let x = 0; x <= 2048; x += 32) {
+            const y = 760 + Math.sin(x * 0.004 + w * 0.5) * (150 + w * 18);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // 2. Cabezal Institucional Superior (Carmesí/Azul Real + Filete Dorado)
+        const headerGrad = ctx.createLinearGradient(0, 0, 2048, 0);
+        headerGrad.addColorStop(0, data.headerPrimary);
+        headerGrad.addColorStop(1, data.headerSecondary);
+        ctx.fillStyle = headerGrad;
+        ctx.fillRect(0, 0, 2048, 255);
+
+        // Línea dorada institucional debajo del cabezal
+        ctx.fillStyle = '#D97706';
+        ctx.fillRect(0, 255, 2048, 12);
+
+        // Escudo e Identidad de la I.E.P. María Parado de Bellido — Ayacucho
+        drawSchoolCrest(ctx, 165, 130, 68);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('INSTITUCIÓN EDUCATIVA PÚBLICA EMBLEMÁTICA · AYACUCHO', 265, 92);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 52px Georgia, serif';
+        ctx.fillText('I.E.P. MARÍA PARADO DE BELLIDO', 265, 152);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '500 25px monospace';
+        ctx.fillText('CARNET ESTUDIANTIL OFICIAL • AÑO ESCOLAR 2026', 265, 204);
+
+        // Pastilla de Nivel y Turno arriba a la derecha
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        rRect(ctx, 1340, 88, 595, 84, 42);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FDE68A';
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 25px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(data.levelBadge, 1637, 133);
+
+        // 3. Fotografía del Estudiante a la Izquierda
+        drawStudentPortrait(ctx, 115, 335, 420, 540, data);
+
+        // Insignia de Vigencia debajo de la foto
+        ctx.fillStyle = '#ECFDF5';
+        rRect(ctx, 155, 910, 340, 64, 32);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#10B981';
+        ctx.stroke();
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 25px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('● MATRÍCULA VIGENTE', 325, 944);
+
+        // 4. Datos Oficiales del Estudiante en el Centro
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText('APELLIDOS Y NOMBRES DEL ESTUDIANTE', 600, 375);
+
+        ctx.fillStyle = '#0D1B3E';
+        ctx.font = 'bold 58px Georgia, serif';
+        ctx.fillText(data.lastNames + ',', 600, 450);
+
+        ctx.fillStyle = '#1E293B';
+        ctx.font = '600 48px Inter, sans-serif';
+        ctx.fillText(data.firstNames, 600, 518);
+
+        // Grado y Sección
+        ctx.fillStyle = data.accentColor;
+        ctx.font = 'bold 38px Inter, sans-serif';
+        ctx.fillText(data.gradeSection, 600, 595);
+
+        // Línea divisoria limpia
+        ctx.fillStyle = '#E2D9C8';
+        ctx.fillRect(600, 635, 760, 4);
+
+        // Código de Matrícula y DNI
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 23px monospace';
+        ctx.fillText('CÓDIGO ESTUDIANTE', 600, 695);
+        ctx.fillText('DOCUMENTO DNI', 1020, 695);
+
+        ctx.fillStyle = '#0D1B3E';
+        ctx.font = 'bold 40px monospace';
+        ctx.fillText(data.code, 600, 750);
+        ctx.fillText(data.dni, 1020, 750);
+
+        // Recuadro de validez para Portería
+        ctx.fillStyle = '#FAF7F0';
+        rRect(ctx, 600, 810, 760, 96, 26);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#E2D9C8';
+        ctx.stroke();
+
+        ctx.fillStyle = '#0D1B3E';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText('✓ Habilitado para Control de Ingreso en Portería', 636, 868);
+
+        // 5. Código QR Institucional a la Derecha con Esquinas de Enfoque Óptico
+        ctx.fillStyle = '#FFFFFF';
+        rRect(ctx, 1440, 340, 470, 470, 36);
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.stroke();
+
+        // 4 Esquinas verdes de enfoque del escáner alrededor del QR
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 10;
+        const bx = 1440, by = 340, bw = 470, bh = 470, bl = 48;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + bl); ctx.lineTo(bx, by); ctx.lineTo(bx + bl, by);
+        ctx.moveTo(bx + bw - bl, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + bl);
+        ctx.moveTo(bx, by + bh - bl); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bl, by + bh);
+        ctx.moveTo(bx + bw - bl, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by + bh - bl);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0D1B3E';
+        const qx = 1485, qy = 385;
+        ctx.fillRect(qx, qy, 106, 106);
+        ctx.clearRect(qx + 18, qy + 18, 70, 70);
+        ctx.fillRect(qx + 34, qy + 34, 38, 38);
+
+        ctx.fillRect(qx + 274, qy, 106, 106);
+        ctx.clearRect(qx + 292, qy + 18, 70, 70);
+        ctx.fillRect(qx + 308, qy + 34, 38, 38);
+
+        ctx.fillRect(qx, qy + 274, 106, 106);
+        ctx.clearRect(qx + 18, qy + 292, 70, 70);
+        ctx.fillRect(qx + 34, qy + 308, 38, 38);
+
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if ((i * 5 + j * 3) % 2 === 0) {
+              ctx.fillRect(qx + 124 + i * 15, qy + 124 + j * 15, 11, 11);
+            }
+          }
+        }
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 23px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('● LECTOR QR ACTIVO', 1675, 875);
+
+        // Pie Institucional del Carnet
+        ctx.fillStyle = '#0D1B3E';
+        ctx.fillRect(0, 1155, 2048, 125);
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 24px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('I.E.P. MARÍA PARADO DE BELLIDO • AYACUCHO • CREDENCIAL OFICIAL', 1024, 1218);
+
+        // Borde exterior redondeado
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 10;
+        rRect(ctx, 12, 12, 2024, 1256, 88);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      renderOfficialFront(credentials[0]);
+
+      const frontTex = new THREE.CanvasTexture(frontCanvas);
+      frontTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      // Cuerpo 3D con Esquinas Redondeadas Reales y Bisel (Sin Arito y Sin Reverso)
+      function createRoundedShape(w, h, r) {
+        const s = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y);
+        s.lineTo(x + w - r, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r);
+        s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+
+      const cardW = 5.2, cardH = 3.25, cornerR = 0.23;
+      const bodyGeo = new THREE.ExtrudeGeometry(createRoundedShape(cardW, cardH, cornerR), {
+        depth: 0.065,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        steps: 1,
+        bevelSize: 0.018,
+        bevelThickness: 0.018
+      });
+      bodyGeo.center();
+
+      const edgeMat = new THREE.MeshStandardMaterial({
+        color: 0xE2E8F0,
+        roughness: 0.3,
+        metalness: 0.15
+      });
+      const bodyMesh = new THREE.Mesh(bodyGeo, edgeMat);
+      cardGroup.add(bodyMesh);
+
+      // Única Cara Frontal (Sin Reverso y Sin Luz Blanca Diagonal)
+      const facePlaneGeo = new THREE.PlaneGeometry(cardW, cardH);
+      const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, transparent: true });
+      const frontMesh = new THREE.Mesh(facePlaneGeo, frontMat);
+      frontMesh.position.z = 0.054;
+      cardGroup.add(frontMesh);
+
+      // HAZ LÁSER 3D EXCLUSIVO DENTRO DEL RECUADRO DEL CÓDIGO QR
+      const laserCanvas = document.createElement('canvas');
+      laserCanvas.width = 256;
+      laserCanvas.height = 32;
+      const lctx = laserCanvas.getContext('2d');
+      const lg = lctx.createLinearGradient(0, 0, 0, 32);
+      lg.addColorStop(0, 'rgba(16, 185, 129, 0)');
+      lg.addColorStop(0.5, 'rgba(16, 185, 129, 0.95)');
+      lg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      lctx.fillStyle = lg;
+      lctx.fillRect(0, 0, 256, 32);
+
+      const qrLaserMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.16, 0.11),
+        new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(laserCanvas),
+          transparent: true,
+          depthWrite: false
+        })
+      );
+      qrLaserMesh.position.set(1.65, 0.19, 0.06);
+      cardGroup.add(qrLaserMesh);
+
+      let mouseRotX = -0.02;
+      let mouseRotY = -0.1;
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const normY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+        mouseRotY = normX * 0.22;
+        mouseRotX = -normY * 0.15;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        mouseRotX = -0.02;
+        mouseRotY = -0.1;
+      });
+
+      updateCardShift = function(index) {
+        renderOfficialFront(credentials[index]);
+        frontTex.needsUpdate = true;
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          renderOfficialFront(credentials[window.__shiftIdx || 0]);
+          frontTex.needsUpdate = true;
+        });
+      }
+
+      let isVisible = true;
+      new IntersectionObserver((en) => {
+        isVisible = en[0].isIntersecting;
+      }).observe(container);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isVisible || document.hidden) return;
+        const elapsed = clock.getElapsedTime();
+
+        // Movimiento vertical propio de arriba a abajo (sutil y continuo)
+        cardGroup.position.y = Math.sin(elapsed * 1.5) * 0.12;
+
+        // Inercia suave mirando siempre hacia el usuario
+        cardGroup.rotation.x += (mouseRotX - cardGroup.rotation.x) * 0.05;
+        cardGroup.rotation.y += (mouseRotY + Math.sin(elapsed * 0.75) * 0.05 - cardGroup.rotation.y) * 0.05;
+        cardGroup.rotation.z = Math.sin(elapsed * 1.1) * 0.012;
+
+        // Barrido vertical del láser únicamente dentro del área del código QR
+        qrLaserMesh.position.y = 0.19 + Math.sin(elapsed * 3.2) * 0.52;
+        qrLaserMesh.visible = !REDUCED;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w && h) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      });
+    })();
+
+    function switchCredentialShift(idx) {
+      window.__shiftIdx = idx;
+      const p0 = document.getElementById('pill-shift-0');
+      const p1 = document.getElementById('pill-shift-1');
+
+      if (idx === 0) {
+        p0.className = 'px-4 py-2 rounded-full bg-navy text-white font-semibold transition';
+        p1.className = 'px-4 py-2 rounded-full text-slate-700 hover:text-navy font-medium transition';
+      } else {
+        p1.className = 'px-4 py-2 rounded-full bg-navy text-white font-semibold transition';
+        p0.className = 'px-4 py-2 rounded-full text-slate-700 hover:text-navy font-medium transition';
+      }
+      if (updateCardShift) updateCardShift(idx);
+    }
+
+    // 7. Preloader Institucional
+    (function preloader() {
+      const pre = document.getElementById('preloader');
+      if (!pre) return;
+      const bar = pre.querySelector('.track span');
+      const hide = () => {
+        document.dispatchEvent(new Event('preloader:reveal'));
+        pre.style.transition = 'opacity .6s ease, transform .6s ease';
+        pre.style.opacity = '0';
+        pre.style.transform = 'translateY(-12px)';
+        setTimeout(() => {
+          pre.remove();
+          document.dispatchEvent(new Event('preloader:done'));
+        }, 650);
+      };
+      if (REDUCED) {
+        hide();
+        return;
+      }
+      requestAnimationFrame(() => {
+        bar.style.transition = 'width 1.1s cubic-bezier(.22,.8,.24,1)';
+        bar.style.width = '100%';
+      });
+      const minTime = new Promise((r) => setTimeout(r, 1100));
+      const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r)));
+      Promise.race([Promise.all([minTime, loaded]), new Promise((r) => setTimeout(r, 3800))]).then(hide);
+    })();
+
+    // 8. Coreografía de Animaciones GSAP + ScrollTrigger
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      function playHeroEntrance() {
+        if (REDUCED) return;
+      gsap.from('.hero-anim-left > :not(h1)', {
+        delay: 0.05,
+        x: -45,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.hero-anim-right', {
+        scale: 0.95,
+        opacity: 0,
+        duration: 0.95,
+        delay: 0.18,
+        ease: 'power3.out'
+      });
+
+
+      // Animación del titular palabra por palabra
+      const h1 = document.querySelector('.hero-anim-left h1');
+      if (h1 && !REDUCED) {
+        const wrap = (node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach((w) => {
+                if (!w.trim()) {
+                  frag.appendChild(document.createTextNode(w));
+                  return;
+                }
+                const o = document.createElement('span');
+                o.className = 'word';
+                const i = document.createElement('b');
+                i.textContent = w;
+                o.appendChild(i);
+                frag.appendChild(o);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1) {
+              wrap(n);
+            }
+          });
+        };
+        wrap(h1);
+        gsap.from(h1.querySelectorAll('.word > b'), {
+          yPercent: 125,
+          rotationX: 42,
+          transformPerspective: 800,
+          duration: 1.15,
+          stagger: 0.11,
+          ease: 'power4.out',
+          delay: 0.12
+        });
+      }
+
+
+      }
+      if (document.getElementById('preloader')) {
+        document.addEventListener('preloader:reveal', playHeroEntrance, { once: true });
+      } else { playHeroEntrance(); }
+
+
+      gsap.to('#scroll-progress', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.15 }
+      });
+
+
+      // Contadores animados
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const end = +el.dataset.count;
+        const o = { v: 0 };
+        if (REDUCED) return;
+        el.textContent = '0';
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 95%',
+          once: true,
+          onEnter: () =>
+            gsap.to(o, {
+              v: end,
+              duration: 1.8,
+              ease: 'power3.out',
+              delay: 0.2,
+              onUpdate: () => {
+                el.textContent = Math.round(o.v);
+              }
+            })
+        });
+      });
+
+      ScrollTrigger.create({
+        start: 40,
+        onUpdate: (self) => document.getElementById('glass-bar').classList.toggle('is-scrolled', self.scroll() > 40)
+      });
+
+      if (window.matchMedia('(pointer: fine)').matches && !REDUCED) {
+        document.querySelectorAll('.btn-shine').forEach((b) => {
+          b.addEventListener('pointermove', (e) => {
+            const r = b.getBoundingClientRect();
+            gsap.to(b, {
+              x: (e.clientX - r.left - r.width / 2) * 0.18,
+              y: (e.clientY - r.top - r.height / 2) * 0.28,
+              duration: 0.3
+            });
+          });
+          b.addEventListener('pointerleave', () =>
+            gsap.to(b, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,.5)' })
+          );
+        });
+        const glow = document.getElementById('cursor-glow');
+        const gx = gsap.quickTo(glow, 'x', { duration: 0.6 });
+        const gy = gsap.quickTo(glow, 'y', { duration: 0.6 });
+        window.addEventListener('pointermove', (e) => {
+          glow.style.opacity = 1;
+          gx(e.clientX);
+          gy(e.clientY);
+        });
+      }
+
+
+    });
+
+  </script>
+</body>
+</html>

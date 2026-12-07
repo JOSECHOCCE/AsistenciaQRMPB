@@ -1,0 +1,434 @@
+/* Scoped from the owner-approved ST-06 revision 02 design; segmented tabs live in design_system.css. */
+
+.school-roster {
+  --burgundy: #7a243a;
+  --burgundy-strong: #651d30;
+  --ink-secondary: #6b5b55;
+  --line-soft: #eee4de;
+  --ivory: #fff7f1;
+  --focus: #9d4159;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.school-roster *,
+.school-roster *::before,
+.school-roster *::after {
+  box-sizing: border-box;
+}
+
+.school-roster .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.school-roster h2,
+.school-roster h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.school-roster h2 {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+.school-roster p {
+  margin: 0;
+}
+
+.school-roster button,
+.school-roster input,
+.school-roster select {
+  font: inherit;
+}
+
+.school-roster :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.school-roster .roster-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.school-roster .roster-movement-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  gap: 8px;
+}
+
+.school-roster .button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.school-roster .button-primary {
+  background: var(--burgundy);
+  color: #fff;
+}
+
+.school-roster .button-primary:hover:not(:disabled) {
+  background: var(--burgundy-strong);
+}
+
+.school-roster .button-secondary {
+  border-color: #d5bab0;
+  background: #fff;
+  color: var(--burgundy);
+}
+
+.school-roster .button-secondary:hover:not(:disabled) {
+  border-color: var(--burgundy);
+  background: #fff9f6;
+}
+
+.school-roster .button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.school-roster .roster-banner {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fdf8f5;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.school-roster .roster-board {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.school-roster .roster-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 28px 28px 0;
+}
+
+.school-roster .roster-count {
+  color: var(--ink-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.school-roster .roster-filters {
+  display: grid;
+  gap: 16px;
+  padding: 22px 28px 24px;
+}
+
+.school-roster .roster-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.school-roster .form-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.school-roster .form-field select {
+  height: 42px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.school-roster .form-field select:focus {
+  border-color: var(--burgundy);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--burgundy);
+}
+
+.school-roster .roster-search {
+  display: flex;
+  gap: 10px;
+}
+
+.school-roster .search-field {
+  display: flex;
+  flex-direction: row;
+  min-width: 0;
+  height: 42px;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
+.school-roster .search-field:focus-within {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 1px var(--burgundy);
+}
+
+.school-roster .search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.school-roster .roster-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.school-roster .roster-table th {
+  padding: 13px 16px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  background: #fdf8f5;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.school-roster .roster-table th:first-child {
+  width: 40%;
+  padding-left: 28px;
+}
+
+.school-roster .roster-table td {
+  padding: 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.school-roster .roster-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.school-roster .roster-data-row {
+  cursor: pointer;
+  transition: background-color .14s ease;
+}
+
+.school-roster .roster-data-row:hover {
+  background: #fbf6f3;
+}
+
+.school-roster .roster-data-row td {
+  padding: 14px 16px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.school-roster .roster-data-row td:first-child {
+  padding-left: 28px;
+}
+
+.school-roster .roster-shift {
+  color: var(--ink-secondary);
+}
+
+.school-roster .roster-student-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.school-roster .roster-student-btn:hover {
+  color: var(--burgundy);
+}
+
+.school-roster .roster-student-meta {
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.school-roster .roster-code {
+  color: #5c4d46;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.school-roster .roster-empty {
+  display: flex;
+  min-height: 265px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.school-roster .roster-empty h3 {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.school-roster .roster-empty p {
+  max-width: 380px;
+  margin-top: 8px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.school-roster .roster-empty-actions {
+  margin-top: 16px;
+}
+
+.school-roster .roster-empty-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 17px;
+  place-items: center;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--ivory);
+  color: var(--burgundy);
+}
+
+.school-roster .roster-empty-icon .icon {
+  width: 23px;
+  height: 23px;
+}
+
+.school-roster .roster-pagination {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.school-roster .roster-import-dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(44, 35, 32, .18);
+}
+
+.school-roster .roster-import-dialog::backdrop {
+  background: rgba(44, 35, 32, .38);
+}
+
+.school-roster .dialog-header {
+  padding: 24px 24px 16px;
+}
+
+.school-roster .dialog-header h2 {
+  font-size: 20px;
+}
+
+.school-roster .dialog-header p {
+  margin-top: 8px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.school-roster .dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 22px;
+}
+
+@media (max-width: 1150px) {
+  .school-roster .roster-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .school-roster .roster-heading,
+  .school-roster .roster-filters {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .school-roster .roster-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .school-roster .roster-table thead {
+    display: none;
+  }
+
+  .school-roster .roster-data-row td {
+    display: block;
+    padding: 6px 16px;
+    border-bottom: 0;
+  }
+
+  .school-roster .roster-data-row td:first-child {
+    padding-top: 14px;
+    padding-left: 16px;
+  }
+
+  .school-roster .roster-data-row td:last-child {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 370px) {
+  .school-roster .roster-search {
+    flex-direction: column;
+  }
+}

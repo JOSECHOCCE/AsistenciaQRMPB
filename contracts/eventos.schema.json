@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:asistencia-escolar:v3:events",
+  "title": "Eventos de asistencia y autorización",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "GateEntryConfirmed.v1",
+        "GateEntryCorrected.v1",
+        "ClassroomAttendanceRecorded.v1",
+        "ClassroomSessionClosed.v1",
+        "ClassroomAttendanceCorrected.v1",
+        "ClassroomSessionReopened.v1",
+        "GuardianLinkRevoked.v1",
+        "AssignmentRevoked.v1",
+        "CalendarConfigurationCommitted.v1"
+      ]
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schoolId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregateType": {
+      "type": "string",
+      "enum": [
+        "GATE_ENTRY",
+        "CLASS_RESULT",
+        "CLASS_SESSION",
+        "GUARDIAN_LINK",
+        "ASSIGNMENT",
+        "CALENDAR_CONFIGURATION"
+      ]
+    },
+    "aggregateId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "schoolDay": {
+          "type": "string",
+          "format": "date"
+        },
+        "sessionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "closureCycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "linkId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "assignmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "proposalId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["DATE", "SCHEDULE"]
+        },
+        "context": {
+          "type": "string",
+          "enum": [
+            "GATE",
+            "CLASS"
+          ]
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "schoolId",
+    "aggregateType",
+    "aggregateId",
+    "aggregateVersion",
+    "correlationId",
+    "payload"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "GateEntryConfirmed.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "GATE_ENTRY"
+          },
+          "payload": {
+            "required": [
+              "studentId",
+              "schoolDay",
+              "context"
+            ],
+            "properties": {
+              "context": {
+                "const": "GATE"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "GateEntryCorrected.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "GATE_ENTRY"
+          },
+          "payload": {
+            "required": [
+              "studentId",
+              "schoolDay",
+              "context"
+            ],
+            "properties": {
+              "context": {
+                "const": "GATE"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "ClassroomAttendanceRecorded.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "CLASS_RESULT"
+          },
+          "payload": {
+            "required": [
+              "studentId",
+              "schoolDay",
+              "context"
+            ],
+            "properties": {
+              "context": {
+                "const": "CLASS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "ClassroomSessionClosed.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "CLASS_SESSION"
+          },
+          "payload": {
+            "required": [
+              "sessionId",
+              "schoolDay",
+              "closureCycle"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "ClassroomAttendanceCorrected.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "CLASS_RESULT"
+          },
+          "payload": {
+            "required": [
+              "studentId",
+              "schoolDay",
+              "context"
+            ],
+            "properties": {
+              "context": {
+                "const": "CLASS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "ClassroomSessionReopened.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "CLASS_SESSION"
+          },
+          "payload": {
+            "required": [
+              "sessionId",
+              "schoolDay",
+              "closureCycle"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "GuardianLinkRevoked.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "GUARDIAN_LINK"
+          },
+          "payload": {
+            "required": [
+              "linkId"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "AssignmentRevoked.v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": {
+            "const": "ASSIGNMENT"
+          },
+          "payload": {
+            "required": [
+              "assignmentId"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": { "const": "CalendarConfigurationCommitted.v1" }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregateType": { "const": "CALENDAR_CONFIGURATION" },
+          "payload": {
+            "properties": {
+              "proposalId": { "type": "string", "format": "uuid" },
+              "revision": { "type": "integer", "minimum": 1 },
+              "kind": { "type": "string", "enum": ["DATE", "SCHEDULE"] }
+            },
+            "required": ["proposalId", "revision", "kind"],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF7F1">
+  <title>María Parado de Bellido · Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/workspace/loading.css?v=741ebef128b8">
+  <style>
+    :root { --ivory:#FFF7F1; --paper:#F4E9DF; --ink:#2C2320; --wine:#7A243A; --wine-deep:#461A29; --peach:#E8B49A; --muted:#746157; --line:#DECDC0; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 Inter,system-ui,sans-serif; }
+    button,input { font:inherit; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit; text-decoration:none; }
+    button { cursor:pointer; }
+    button:disabled { cursor:default; opacity:.6; }
+    :focus-visible { outline:3px solid #AA6348; outline-offset:4px; }
+    ::selection { background:var(--peach); color:var(--wine-deep); }
+    input { caret-color:var(--wine); }
+    [hidden] { display:none!important; }
+    svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+    .portal { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100svh - 40px); max-width:1440px; margin:20px auto; background:var(--ivory); border-radius:16px; overflow:hidden; box-shadow:0 22px 65px -35px #542C3E55; }
+    .identity { position:relative; isolation:isolate; display:flex; flex-direction:column; padding:36px 42px 27px; color:var(--ivory); background:radial-gradient(ellipse at 65% 48%,#8D3E50 0,#6B253C 49%,#441A2A 100%); overflow:hidden; }
+    .identity::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(180deg,#441A2A33 0%,#6B253C70 54%,#441A2AAA 100%),url('/landing/unnamed.webp') center 48%/cover no-repeat; opacity:.24; filter:saturate(.25); pointer-events:none; }
+    .identity::after { content:""; position:absolute; z-index:-1; inset:15px; border:1px solid #E8B49A24; border-radius:8px; pointer-events:none; }
+    .brand { display:flex; align-items:center; gap:13px; width:fit-content; }
+    .brand-mark { width:43px; height:51px; border:1px solid #E8B49AA6; border-radius:4px 4px 16px 16px; display:grid; place-content:center; font:600 16px/1 Fraunces,Georgia,serif; color:#F5CCB5; letter-spacing:-.03em; }
+    .brand-mark::after { content:""; width:19px; height:1px; margin:7px auto 0; background:#E8B49A90; }
+    .brand-text { display:block; font:500 20px/1.25 Fraunces,Georgia,serif; letter-spacing:-.02em; }
+    .brand-place { display:block; margin-top:5px; font-size:11px; color:#E7C1B5; }
+    .story-heading { max-width:450px; margin:37px 0 13px; font:500 clamp(36px,3.5vw,49px)/1.08 Fraunces,Georgia,serif; letter-spacing:-.03em; text-wrap:balance; }
+    .story-heading em { font-weight:500; color:#F0BEA2; }
+    .story-copy { max-width:360px; margin:0; font-size:14px; line-height:1.7; color:#E9C7BD; }
+    .credential-scene { position:relative; flex:1; display:grid; align-content:center; min-height:278px; margin:2px -32px 0; }
+    .credential-scene::before { content:""; position:absolute; left:16%; right:16%; top:69%; height:35px; background:#1F061C42; border-radius:50%; filter:blur(16px); transform:rotate(-6deg); }
+    #threejs-card-stage { position:relative; width:100%; height:clamp(270px,39svh,410px); cursor:grab; }
+    #threejs-card-stage canvas { display:block; width:100%; height:100%; }
+    .card-fallback { position:absolute; inset:20% 12%; display:flex; flex-direction:column; justify-content:space-between; padding:25px; background:var(--ivory); border-radius:14px; color:var(--wine); transform:rotate(-6deg); box-shadow:0 24px 35px #210B1F55; }
+    .card-fallback strong { font:600 24px/1.2 Fraunces,Georgia,serif; }
+    .card-fallback span { font-size:11px; }
+    .has-card .card-fallback { display:none; }
+    .identity-footer { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding-top:19px; border-top:1px solid #E8B49A3B; }
+    .identity-footer p { margin:0; font-size:12px; line-height:1.7; color:#F1D7C9; }
+    .identity-footer span { display:block; color:#DDB4A7; font-size:11px; }
+    .identity-footer .year { font:500 25px Fraunces,Georgia,serif; color:#EFC5AD; }
+    .access { display:flex; flex-direction:column; min-width:0; padding:36px clamp(30px,5vw,78px) 25px; }
+    .access-top { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:30px; }
+    .back { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
+    .back svg { width:17px; height:17px; transition:transform 180ms ease-out; }
+    .back:hover { color:var(--wine); }
+    .back:hover svg { transform:translateX(-3px); }
+    .design-state { color:#795F52; font-size:11px; }
+    .access-content { width:100%; max-width:410px; margin:auto; padding:35px 0 24px; }
+    .access-view { min-height:498px; }
+    h1,h2.view-title { margin:0 0 12px; font:500 clamp(36px,3.65vw,48px)/1.1 Fraunces,Georgia,serif; letter-spacing:-.035em; text-wrap:balance; }
+    .view-title:focus { outline:none; }
+    .intro { margin:0 0 33px; color:var(--muted); font-size:14px; line-height:1.75; }
+    .field { margin-bottom:23px; }
+    .label-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:9px; }
+    label { font-size:13px; font-weight:600; }
+    .input-box { position:relative; }
+    .input-box > svg { position:absolute; top:18px; left:17px; color:#927664; pointer-events:none; transition:color 160ms ease-out; }
+    .input-box:focus-within > svg { color:var(--wine); }
+    input { display:block; width:100%; height:56px; padding:12px 16px 12px 48px; border:1px solid #D8C3B4; border-radius:8px; background:#FFFCF8; color:var(--ink); font-size:15px; transition:border-color 160ms ease-out,box-shadow 160ms ease-out,background 160ms ease-out; }
+    input::placeholder { color:#89766B; opacity:1; }
+    input:hover { border-color:#B59380; }
+    input:focus { outline:none; border-color:var(--wine); background:#FFFFFF; box-shadow:0 0 0 4px #7A243A0D; }
+    input[aria-invalid="true"] { border-color:#A93D39; }
+    input:disabled { color:var(--muted); background:#F5ECE4; }
+    input.password { padding-right:52px; }
+    .eye { position:absolute; right:6px; top:6px; width:44px; height:44px; display:grid; place-content:center; border:0; background:transparent; border-radius:6px; color:#806456; transition:color 150ms ease-out,background 150ms ease-out; }
+    .eye:hover { color:var(--wine); background:#F3E5DA; }
+    .eye .eye-slash { display:none; }
+    .eye[aria-pressed="true"] .eye-slash { display:block; }
+    .text-action { padding:0; border:0; background:none; color:var(--wine); font-size:13px; font-weight:600; text-align:left; text-underline-offset:4px; transition:color 150ms ease-out; }
+    .text-action:hover { color:#4D1726; text-decoration:underline; }
+    .recovery-row { display:flex; justify-content:flex-end; margin:-8px 0 25px; }
+    .enter { position:relative; width:100%; height:56px; display:flex; align-items:center; justify-content:center; gap:13px; border:0; border-radius:8px; background:var(--wine); color:white; font-size:15px; font-weight:600; transition:background 160ms ease-out,transform 100ms ease-out,box-shadow 180ms ease-out; }
+    .enter:hover:not(:disabled) { background:#631E30; box-shadow:0 6px 15px -9px #5B1C31B3; }
+    .enter:active:not(:disabled) { transform:translateY(1px); }
+    .enter:disabled { cursor:wait; opacity:1; background:#825062; }
+    .enter svg { width:18px; height:18px; }
+    .button-label { display:block; transition:opacity 140ms ease-out; }
+    .enter .button-activity { display: none; order: -1; }
+    .enter[data-loading="true"] { background:var(--wine, #7a243a); }
+    .enter[data-loading="true"] .button-arrow { display:none; }
+    .enter[data-loading="true"] .button-activity { display:inline-flex; }
+    .feedback-slot { display:flex; align-items:flex-start; min-height:70px; padding-top:15px; }
+    .feedback { display:flex; align-items:flex-start; gap:8px; width:100%; margin:0; color:#8C302E; font-size:12px; line-height:1.65; }
+    .feedback:empty { display:none; }
+    .feedback:not(:empty)::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; margin-top:7px; flex-shrink:0; }
+    .feedback[data-tone="notice"] { color:#76553C; }
+    .view-back { display:flex; align-items:center; justify-content:center; gap:8px; margin:20px auto 0; }
+    .view-back svg { width:16px; height:16px; }
+    .view-description { margin:0 0 27px; color:var(--muted); font-size:14px; line-height:1.75; }
+    .access-bottom { margin:0; text-align:center; color:#796255; font-size:11px; }
+    @media(min-width:1480px) { .portal { margin:28px auto; min-height:calc(100svh - 56px); } }
+    @media(max-width:1000px) { .portal { margin:0; min-height:100svh; border-radius:0; grid-template-columns:1fr 1.02fr; } .identity { padding:30px 28px 25px; } .access { padding:30px 30px 25px; } .brand-text { font-size:18px; } .story-heading { font-size:38px; margin-top:36px; } .story-copy { font-size:13px; } .credential-scene { margin-left:-25px; margin-right:-25px; } .design-state { display:none; } .label-row { flex-wrap:wrap; gap:6px; } }
+    @media(max-width:700px) { body { background:var(--ivory); } .portal { display:flex; flex-direction:column; box-shadow:none; } .identity { min-height:0; padding:23px 25px 22px; } .identity::after { inset:9px; } .brand-mark { width:35px; height:42px; font-size:13px; } .brand-text { font-size:18px; } .brand-place { font-size:11px; margin-top:3px; } .story-heading { margin:23px 0 0; max-width:185px; font-size:29px; } .story-heading br { display:none; } .story-copy,.identity-footer { display:none; } .credential-scene { position:absolute; width:150px; min-height:0; height:155px; bottom:1px; right:5px; margin:0; opacity:.92; pointer-events:none; } #threejs-card-stage { height:155px; } .credential-scene::before { left:8%; right:8%; top:70%; height:15px; filter:blur(9px); } .card-fallback { inset:23% 7%; padding:12px; border-radius:7px; } .card-fallback strong { font-size:13px; } .card-fallback span { font-size:6px; } .access { padding:22px 25px 24px; } .access-top { margin-bottom:26px; min-height:20px; } .design-state { display:block; font-size:11px; } .access-content { max-width:440px; margin:0 auto; padding:0 0 29px; } h1 { font-size:36px; } .intro { font-size:14px; margin-bottom:25px; } input { font-size:16px; }    .access-bottom { margin-top:auto; } }
+    @media(max-width:370px) { .story-heading { max-width:190px; font-size:28px; } .credential-scene { width:135px; right:0; } .identity,.access { padding-left:20px; padding-right:20px; } .brand-text { font-size:16px; } }
+    .access { padding-top:29px; padding-bottom:23px; }
+    .access-content { padding:22px 0 18px; }
+    .welcome-title { margin:0 0 15px; padding:0 0 4px; font:500 clamp(42px,4vw,56px)/1.08 Fraunces,Georgia,serif; letter-spacing:-.035em; white-space:nowrap; }
+    .welcome-title em { color:var(--wine); font-weight:500; }
+    .welcome-copy { margin:0 0 24px; max-width:410px; color:var(--muted); font-size:14px; line-height:1.75; text-wrap:pretty; }
+    .form-title { display:flex; align-items:center; gap:17px; margin:0 0 18px; font:600 18px/1.4 Inter,system-ui,sans-serif; color:var(--ink); letter-spacing:-.02em; }
+    .form-title::after { content:""; flex:1; height:1px; background:var(--line); }
+    .entry-form .field { margin-bottom:17px; }
+    .entry-form .recovery-row { margin-top:-4px; margin-bottom:20px; }
+    .entry-form .feedback-slot { min-height:59px; padding-top:12px; }
+    @media(max-width:1000px) and (min-width:701px) { .welcome-title { white-space:normal; font-size:44px; } }
+    @media(max-width:700px) { .access { padding-top:22px; padding-bottom:24px; } .access-content { padding:0 0 28px; } .welcome-title { font-size:clamp(35px,9.7vw,46px); } .welcome-copy { font-size:14px; line-height:1.75; margin-bottom:26px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+    .entry-form .feedback-slot { min-height:0; padding-top:0; margin:0 0 22px; }
+    .entry-form .feedback-slot:has(.feedback[hidden]) { margin:0; }
+    #login-feedback { gap:14px; padding:18px; border:1px solid #D5A59E; border-radius:12px; background:#F3DFD9; color:var(--wine); font-size:14px; }
+    #login-feedback::before { display:none; }
+    #login-feedback[data-state="rate-limited"] { border-color:#D3AF91; background:#F0E0D1; }
+    #login-feedback[data-state="offline"] { border-color:#C7B4A5; background:#EEE6DE; }
+    #login-feedback[data-tone="notice"] { border-color:#DFD0C3; background:#F5EEE7; }
+    #login-feedback .state-icon { display:flex; align-items:center; justify-content:center; width:40px; height:40px; flex:0 0 40px; border-radius:12px; background:var(--wine); color:var(--ivory); }
+    #login-feedback .state-icon svg { width:24px; height:24px; }
+    #login-feedback .state-copy { display:grid; gap:6px; }
+    #login-feedback .state-copy strong { color:var(--wine-deep); font:600 20px/1.25 Fraunces,Georgia,serif; letter-spacing:-.02em; }
+    #login-feedback .state-copy > span { color:#60473D; font-size:14px; line-height:1.65; }
+    #login-feedback[data-tone="notice"] .state-icon,#login-feedback[data-state="offline"] .state-icon { background:#E3D4C6; color:var(--wine-deep); }
+    #login-feedback[data-state="loading"] .state-copy strong { font-size:18px; }
+    #preview-form[data-state="rate-limited"] .enter:disabled { opacity:1; background:#E9DBD0; color:#684C40; box-shadow:none; }
+    #preview-form[data-state="offline"] .enter { background:var(--wine-deep); }
+    @media(max-width:700px) { #login-feedback { padding:16px; gap:12px; } #login-feedback .state-copy strong { font-size:19px; } }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <section class="identity" aria-labelledby="community-title">
+      <a class="brand" href="/" aria-label="María Parado de Bellido, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">MPB</span>
+        <span><span class="brand-text">María Parado de Bellido</span><span class="brand-place">Institución Educativa Pública · Ayacucho</span></span>
+      </a>
+      <h2 class="story-heading" id="community-title">Todo empieza<br>con estar <em>presentes.</em></h2>
+      <p class="story-copy">El colegio y las familias, conectados en un mismo espacio.</p>
+      <div class="credential-scene" aria-hidden="true">
+        <div id="threejs-card-stage">
+          <div class="card-fallback"><strong>María Parado<br>de Bellido</strong><span>CREDENCIAL INSTITUCIONAL · MUESTRA</span></div>
+        </div>
+      </div>
+      <div class="identity-footer"><p>Nuestra comunidad, más cerca.<span>Personal del colegio y familias.</span></p><span class="year">2026</span></div>
+    </section>
+    <section class="access" aria-labelledby="access-title">
+      <div class="access-top"><a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg>Volver al inicio</a><span class="design-state">Acceso institucional</span></div>
+      <div class="access-content">
+        <div class="access-view" data-view="login">
+          <h1 class="view-title welcome-title" id="access-title" tabindex="-1">Cada día <em>cuenta.</em></h1>
+          <p class="welcome-copy">Un acceso personal para el equipo del colegio y las familias. Consulta y gestiona la asistencia escolar según los permisos de tu cuenta.</p>
+          <div class="entry-form">
+          <h2 class="form-title">Iniciar sesión</h2>
+          <div class="feedback-slot"><p id="login-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden><span class="state-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle id="login-feedback-ring" cx="12" cy="12" r="9"/><path id="login-feedback-icon" d=""/></svg></span><span class="state-copy"><strong id="login-feedback-title"></strong><span id="login-feedback-description"></span></span></p></div>
+          <form id="preview-form" autocomplete="on" novalidate>
+            <div class="field">
+              <div class="label-row"><label for="email">Correo electrónico</label></div>
+              <div class="input-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input id="email" type="email" autocomplete="username" maxlength="254" spellcheck="false" placeholder="tu.correo@ejemplo.pe" aria-describedby="login-feedback"></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="password">Contraseña</label></div>
+              <div class="input-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="password" id="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Ingresa tu contraseña" aria-describedby="login-feedback"><button class="eye" id="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" aria-controls="password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
+            </div>
+            <div class="recovery-row"><a class="text-action" href="/access?flow=recovery">¿Olvidaste tu contraseña?</a></div>
+            <button class="enter" id="login-submit" type="submit"><span class="button-label">Iniciar sesión</span><svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span class="button-activity app-loading-dots" aria-hidden="true"><i></i></span></button>
+          </form>
+          </div>
+        </div>
+        <div class="access-view" data-view="recovery" hidden>
+          <h2 class="view-title" id="recovery-title" tabindex="-1">Recupera tu acceso</h2>
+          <p class="intro">Ingresa el correo asociado a tu cuenta.</p>
+          <form id="recovery-form" autocomplete="on" novalidate>
+            <div class="field">
+              <div class="label-row"><label for="recovery-email">Correo electrónico</label></div>
+              <div class="input-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input id="recovery-email" type="email" autocomplete="on" spellcheck="false" placeholder="tu.correo@ejemplo.pe" aria-describedby="recovery-feedback"></div>
+            </div>
+            <p class="view-description">La recuperación se realiza mediante un canal verificado por la institución.</p>
+            <button class="enter" id="recovery-submit" type="submit"><span class="button-label">Continuar</span><svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span class="button-activity app-loading-dots" aria-hidden="true"><i></i></span></button>
+          </form>
+          <div class="feedback-slot"><p id="recovery-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" data-tone="notice"></p></div>
+          <button class="text-action view-back" type="button" data-show-view="login"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg>Volver a iniciar sesión</button>
+        </div>
+        <div class="access-view" data-view="session" hidden>
+          <h2 class="view-title" id="session-title" tabindex="-1">Sesión iniciada</h2>
+          <p class="intro" id="session-message" role="status" aria-live="polite"></p>
+          <ul id="session-roles" class="view-description" aria-label="Roles disponibles de la cuenta"></ul>
+          <p class="view-description" id="session-next-step">El espacio de trabajo aún no está habilitado.</p>
+          <form id="mfa-form" hidden novalidate>
+            <div class="field"><div class="label-row"><label for="mfa-code">Código de verificación</label></div><div class="input-box"><input id="mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="session-feedback" placeholder="Código de 6 dígitos"></div></div>
+            <button class="enter" id="mfa-submit" type="submit"><span class="button-activity app-loading-dots" aria-hidden="true"><i></i></span><span class="button-label">Verificar y entrar</span></button>
+            <a class="text-action view-back" href="/access?flow=setup">Configurar verificación por primera vez</a>
+          </form>
+          <button class="enter" id="logout-button" type="button">Cerrar sesión</button>
+          <div class="feedback-slot"><p id="session-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p></div>
+        </div>
+      </div>
+      <footer class="access-bottom">Acceso para personal y familias · Cuenta personal
+      </footer>
+    </section>
+  </main>
+  <script>
+    // Keep the entrance independent of the external 3D renderer.
+    window.playAccessEntrance = function () {
+      const view = document.querySelector('[data-view="login"]');
+      if (view.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const title = view.querySelector('.welcome-title');
+      const copy = view.querySelector('.welcome-copy');
+      const form = view.querySelector('.entry-form');
+      [title, copy, form].forEach((element) => element.getAnimations().forEach((animation) => animation.cancel()));
+      title.animate([
+        { clipPath:'inset(0 100% 0 0)', transform:'translateX(12px)' },
+        { clipPath:'inset(0 0% 0 0)', transform:'translateX(0)' }
+      ], { duration:700, easing:'cubic-bezier(0.16, 1, 0.3, 1)' });
+      copy.animate([{ opacity:.25 }, { opacity:1 }], { duration:600, easing:'ease-out' });
+      form.animate([
+        { opacity:.35, transform:'translateY(14px)' },
+        { opacity:1, transform:'translateY(0)' }
+      ], { duration:700, easing:'cubic-bezier(0.16, 1, 0.3, 1)' });
+    };
+    window.addEventListener('load', function startEntrance() {
+      if (document.hidden) {
+        document.addEventListener('visibilitychange', function revealWhenVisible() {
+          if (!document.hidden) {
+            document.removeEventListener('visibilitychange', revealWhenVisible);
+            window.playAccessEntrance();
+          }
+        });
+      } else {
+        window.playAccessEntrance();
+      }
+    }, { once:true });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compactScreen = window.matchMedia('(max-width: 700px)');
+    const credentials = [{
+      levelBadge: 'CREDENCIAL DE DEMOSTRACIÓN',
+      lastNames: 'COMUNIDAD', firstNames: 'María Parado de Bellido',
+      gradeSection: 'Identidad institucional', code: 'MPB-2026', dni: 'MUESTRA',
+      headerPrimary: '#881337', headerSecondary: '#0D1B3E',
+      accentColor: '#881337', sweaterColor: '#881337', hairColor: '#1E1B18'
+    }];
+    let updateCardShift = null;
+    (function initSingleSidedInstitutionalCarnet() {
+      const container = document.getElementById('threejs-card-stage');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 560;
+      const height = container.clientHeight || 420;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 1000);
+      camera.position.set(0, 0, Math.max(6.4, 10.3 / camera.aspect));
+
+      let renderer; try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true }); } catch { return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(width, height);
+      container.appendChild(renderer.domElement);
+      container.classList.add('has-card');
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      dirLight.position.set(4, 6, 5);
+      scene.add(dirLight);
+
+      const cardGroup = new THREE.Group();
+      scene.add(cardGroup);
+
+      // Lienzo 2K (2048x1280) para la Única Cara Frontal del Carnet
+      const frontCanvas = document.createElement('canvas');
+      frontCanvas.width = 2048;
+      frontCanvas.height = 1280;
+      const ctx = frontCanvas.getContext('2d');
+
+      function rRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      // Dibujar Escudo Institucional inspirado en el emblema real de Ayacucho (Azul Real, Blanco/Rojo y Dorado)
+      function drawSchoolCrest(c, cx, cy, radius) {
+        c.save();
+        // Marco circular dorado exterior
+        c.beginPath();
+        c.arc(cx, cy, radius, 0, Math.PI * 2);
+        c.fillStyle = '#FEF3C7';
+        c.fill();
+        c.lineWidth = 6;
+        c.strokeStyle = '#D97706';
+        c.stroke();
+
+        // Mitad izquierda en Azul Real Profundo
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, radius - 9, Math.PI * 0.5, Math.PI * 1.5);
+        c.closePath();
+        c.fillStyle = '#0D1B3E';
+        c.fill();
+        c.restore();
+
+        // Mitad derecha en Carmesí / Blanco
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, radius - 9, -Math.PI * 0.5, Math.PI * 0.5);
+        c.closePath();
+        c.fillStyle = '#881337';
+        c.fill();
+        c.restore();
+
+        // Franja central dorada con siglas I.E.P. MPB
+        c.fillStyle = '#FFFFFF';
+        c.fillRect(cx - radius + 12, cy - 18, (radius - 12) * 2, 36);
+
+        c.fillStyle = '#0D1B3E';
+        c.font = 'bold 26px Georgia, serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('MPB', cx, cy + 1);
+        c.restore();
+      }
+
+      // Dibujar Retrato Estudiantil Ilustrado con Uniforme Escolar Formal
+      function drawStudentPortrait(c, x, y, w, h, data) {
+        c.save();
+        rRect(c, x, y, w, h, 32);
+        c.clip();
+
+        // Fondo de estudio fotográfico suave
+        const studioGrad = c.createLinearGradient(x, y, x, y + h);
+        studioGrad.addColorStop(0, '#E2E8F0');
+        studioGrad.addColorStop(1, '#CBD5E1');
+        c.fillStyle = studioGrad;
+        c.fillRect(x, y, w, h);
+
+        const cx = x + w / 2;
+
+        // Hombros / Chompa del uniforme escolar institucional
+        c.fillStyle = data.sweaterColor;
+        c.beginPath();
+        c.ellipse(cx, y + h + 30, w * 0.46, h * 0.38, 0, Math.PI, 0, false);
+        c.fill();
+
+        // Cuello de camisa escolar blanca y corbata
+        c.fillStyle = '#FFFFFF';
+        c.beginPath();
+        c.moveTo(cx - 55, y + h - 155);
+        c.lineTo(cx + 55, y + h - 155);
+        c.lineTo(cx, y + h - 65);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = '#0D1B3E';
+        c.beginPath();
+        c.moveTo(cx - 14, y + h - 125);
+        c.lineTo(cx + 14, y + h - 125);
+        c.lineTo(cx + 20, y + h - 20);
+        c.lineTo(cx - 20, y + h - 20);
+        c.closePath();
+        c.fill();
+
+        // Cuello y Rostro
+        c.fillStyle = '#F1C27D';
+        c.fillRect(cx - 32, y + 290, 64, 65);
+
+        c.beginPath();
+        c.arc(cx, y + 225, 88, 0, Math.PI * 2);
+        c.fill();
+
+        // Cabello bien peinado
+        c.fillStyle = data.hairColor;
+        c.beginPath();
+        c.arc(cx, y + 205, 92, Math.PI * 0.95, Math.PI * 2.05);
+        c.fill();
+
+        // Rasgos faciales serenos
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.arc(cx - 30, y + 220, 7, 0, Math.PI * 2);
+        c.arc(cx + 30, y + 220, 7, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#9A6B4C';
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(cx, y + 248, 22, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+
+        c.restore();
+
+        // Marco exterior elegante de la foto
+        c.strokeStyle = '#CBD5E1';
+        c.lineWidth = 6;
+        rRect(c, x, y, w, h, 32);
+        c.stroke();
+      }
+
+      function renderOfficialFront(data) {
+        ctx.clearRect(0, 0, 2048, 1280);
+        ctx.save();
+        rRect(ctx, 8, 8, 2032, 1264, 92);
+        ctx.clip();
+
+        // 1. Base de PVC Blanco Perlado / Marfil Institucional
+        const cardBg = ctx.createLinearGradient(0, 0, 2048, 1280);
+        cardBg.addColorStop(0, '#FFFFFF');
+        cardBg.addColorStop(0.6, '#FAF8F5');
+        cardBg.addColorStop(1, '#F3EFE6');
+        ctx.fillStyle = cardBg;
+        ctx.fillRect(0, 0, 2048, 1280);
+
+        // Ondas sutiles de seguridad en el fondo
+        ctx.strokeStyle = 'rgba(13, 27, 62, 0.03)';
+        ctx.lineWidth = 3;
+        for (let w = 0; w < 12; w++) {
+          ctx.beginPath();
+          for (let x = 0; x <= 2048; x += 32) {
+            const y = 760 + Math.sin(x * 0.004 + w * 0.5) * (150 + w * 18);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // 2. Cabezal Institucional Superior (Carmesí/Azul Real + Filete Dorado)
+        const headerGrad = ctx.createLinearGradient(0, 0, 2048, 0);
+        headerGrad.addColorStop(0, data.headerPrimary);
+        headerGrad.addColorStop(1, data.headerSecondary);
+        ctx.fillStyle = headerGrad;
+        ctx.fillRect(0, 0, 2048, 255);
+
+        // Línea dorada institucional debajo del cabezal
+        ctx.fillStyle = '#D97706';
+        ctx.fillRect(0, 255, 2048, 12);
+
+        // Escudo e Identidad de la I.E.P. María Parado de Bellido — Ayacucho
+        drawSchoolCrest(ctx, 165, 130, 68);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('INSTITUCIÓN EDUCATIVA PÚBLICA EMBLEMÁTICA · AYACUCHO', 265, 92);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 52px Georgia, serif';
+        ctx.fillText('I.E.P. MARÍA PARADO DE BELLIDO', 265, 152);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '500 25px monospace';
+        ctx.fillText('CARNET ESTUDIANTIL • AÑO ESCOLAR 2026', 265, 204);
+
+        // Pastilla de Nivel y Turno arriba a la derecha
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        rRect(ctx, 1340, 88, 595, 84, 42);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FDE68A';
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 25px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(data.levelBadge, 1637, 133);
+
+        // 3. Fotografía del Estudiante a la Izquierda
+        drawStudentPortrait(ctx, 115, 335, 420, 540, data);
+
+        // Insignia de Vigencia debajo de la foto
+        ctx.fillStyle = '#ECFDF5';
+        rRect(ctx, 155, 910, 340, 64, 32);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#10B981';
+        ctx.stroke();
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 25px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('CREDENCIAL DE MUESTRA', 325, 944);
+
+        // 4. Datos Oficiales del Estudiante en el Centro
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText('NUESTRA IDENTIDAD', 600, 375);
+
+        ctx.fillStyle = '#0D1B3E';
+        ctx.font = 'bold 58px Georgia, serif';
+        ctx.fillText(data.lastNames, 600, 450);
+
+        ctx.fillStyle = '#1E293B';
+        ctx.font = '600 48px Inter, sans-serif';
+        ctx.fillText(data.firstNames, 600, 518);
+
+        // Grado y Sección
+        ctx.fillStyle = data.accentColor;
+        ctx.font = 'bold 38px Inter, sans-serif';
+        ctx.fillText(data.gradeSection, 600, 595);
+
+        // Línea divisoria limpia
+        ctx.fillStyle = '#E2D9C8';
+        ctx.fillRect(600, 635, 760, 4);
+
+        // Código de Matrícula y DNI
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 23px monospace';
+        ctx.fillText('CÓDIGO ESTUDIANTE', 600, 695);
+        ctx.fillText('VISTA ILUSTRATIVA', 1020, 695);
+
+        ctx.fillStyle = '#0D1B3E';
+        ctx.font = 'bold 40px monospace';
+        ctx.fillText(data.code, 600, 750);
+        ctx.fillText(data.dni, 1020, 750);
+
+        // Recuadro de Validez Dual (Portería y Aula)
+        ctx.fillStyle = '#FAF7F0';
+        rRect(ctx, 600, 810, 760, 160, 26);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#E2D9C8';
+        ctx.stroke();
+
+        ctx.fillStyle = '#0D1B3E';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText('✓ Habilitado para Control de Ingreso en Portería', 636, 868);
+        ctx.fillStyle = data.accentColor;
+        ctx.fillText('✓ Habilitado para Asistencia Diaria en Aula', 636, 926);
+
+        // 5. Código QR Institucional a la Derecha con Esquinas de Enfoque Óptico
+        ctx.fillStyle = '#FFFFFF';
+        rRect(ctx, 1440, 340, 470, 470, 36);
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.stroke();
+
+        // 4 Esquinas verdes de enfoque del escáner alrededor del QR
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 10;
+        const bx = 1440, by = 340, bw = 470, bh = 470, bl = 48;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + bl); ctx.lineTo(bx, by); ctx.lineTo(bx + bl, by);
+        ctx.moveTo(bx + bw - bl, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + bl);
+        ctx.moveTo(bx, by + bh - bl); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bl, by + bh);
+        ctx.moveTo(bx + bw - bl, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by + bh - bl);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0D1B3E';
+        const qx = 1485, qy = 385;
+        ctx.fillRect(qx, qy, 106, 106);
+        ctx.clearRect(qx + 18, qy + 18, 70, 70);
+        ctx.fillRect(qx + 34, qy + 34, 38, 38);
+
+        ctx.fillRect(qx + 274, qy, 106, 106);
+        ctx.clearRect(qx + 292, qy + 18, 70, 70);
+        ctx.fillRect(qx + 308, qy + 34, 38, 38);
+
+        ctx.fillRect(qx, qy + 274, 106, 106);
+        ctx.clearRect(qx + 18, qy + 292, 70, 70);
+        ctx.fillRect(qx + 34, qy + 308, 38, 38);
+
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if ((i * 5 + j * 3) % 2 === 0) {
+              ctx.fillRect(qx + 124 + i * 15, qy + 124 + j * 15, 11, 11);
+            }
+          }
+        }
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 23px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('QR ILUSTRATIVO', 1675, 875);
+
+        // Pie Institucional del Carnet
+        ctx.fillStyle = '#0D1B3E';
+        ctx.fillRect(0, 1155, 2048, 125);
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 24px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('I.E.P. MARÍA PARADO DE BELLIDO • AYACUCHO • CREDENCIAL DE DEMOSTRACIÓN', 1024, 1218);
+
+        // Borde exterior redondeado
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 10;
+        rRect(ctx, 12, 12, 2024, 1256, 88);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      renderOfficialFront(credentials[0]);
+
+      const frontTex = new THREE.CanvasTexture(frontCanvas);
+      frontTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      // Cuerpo 3D con Esquinas Redondeadas Reales y Bisel (Sin Arito y Sin Reverso)
+      function createRoundedShape(w, h, r) {
+        const s = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y);
+        s.lineTo(x + w - r, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r);
+        s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+
+      const cardW = 5.2, cardH = 3.25, cornerR = 0.23;
+      const bodyGeo = new THREE.ExtrudeGeometry(createRoundedShape(cardW, cardH, cornerR), {
+        depth: 0.065,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        steps: 1,
+        bevelSize: 0.018,
+        bevelThickness: 0.018
+      });
+      bodyGeo.center();
+
+      const edgeMat = new THREE.MeshStandardMaterial({
+        color: 0xE2E8F0,
+        roughness: 0.3,
+        metalness: 0.15
+      });
+      const bodyMesh = new THREE.Mesh(bodyGeo, edgeMat);
+      cardGroup.add(bodyMesh);
+
+      // Única Cara Frontal (Sin Reverso y Sin Luz Blanca Diagonal)
+      const facePlaneGeo = new THREE.PlaneGeometry(cardW, cardH);
+      const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, transparent: true });
+      const frontMesh = new THREE.Mesh(facePlaneGeo, frontMat);
+      frontMesh.position.z = 0.054;
+      cardGroup.add(frontMesh);
+
+      // HAZ LÁSER 3D EXCLUSIVO DENTRO DEL RECUADRO DEL CÓDIGO QR
+      const laserCanvas = document.createElement('canvas');
+      laserCanvas.width = 256;
+      laserCanvas.height = 32;
+      const lctx = laserCanvas.getContext('2d');
+      const lg = lctx.createLinearGradient(0, 0, 0, 32);
+      lg.addColorStop(0, 'rgba(16, 185, 129, 0)');
+      lg.addColorStop(0.5, 'rgba(16, 185, 129, 0.95)');
+      lg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      lctx.fillStyle = lg;
+      lctx.fillRect(0, 0, 256, 32);
+
+      const qrLaserMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.16, 0.11),
+        new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(laserCanvas),
+          transparent: true,
+          depthWrite: false
+        })
+      );
+      qrLaserMesh.position.set(1.65, 0.19, 0.06);
+      cardGroup.add(qrLaserMesh);
+
+      let mouseRotX = -0.02;
+      let mouseRotY = -0.1;
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const normY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+        mouseRotY = normX * 0.22;
+        mouseRotX = -normY * 0.15;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        mouseRotX = -0.02;
+        mouseRotY = -0.1;
+      });
+
+      updateCardShift = function(index) {
+        renderOfficialFront(credentials[index]);
+        frontTex.needsUpdate = true;
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          renderOfficialFront(credentials[window.__shiftIdx || 0]);
+          frontTex.needsUpdate = true;
+        });
+      }
+
+      let isVisible = true;
+      let animationFrame = 0;
+      const clock = new THREE.Clock();
+      function animate() {
+        animationFrame = 0;
+        if (!isVisible || document.hidden) return;
+        const elapsed = clock.getElapsedTime();
+        const still = motionPreference.matches || compactScreen.matches;
+        cardGroup.position.y = still ? 0 : Math.sin(elapsed * 1.1) * 0.045;
+        cardGroup.rotation.x += ((still ? -0.02 : mouseRotX) - cardGroup.rotation.x) * 0.07;
+        cardGroup.rotation.y += ((still ? -0.1 : mouseRotY) - cardGroup.rotation.y) * 0.07;
+        cardGroup.rotation.z = -0.065;
+        qrLaserMesh.visible = !motionPreference.matches;
+        qrLaserMesh.position.y = 0.19 + Math.sin(elapsed * 3.2) * 0.52;
+        renderer.render(scene, camera);
+        if (!motionPreference.matches) animationFrame = requestAnimationFrame(animate);
+      }
+      function resumeAnimation() {
+        if (!animationFrame) animate();
+      }
+      new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) resumeAnimation();
+      }).observe(container);
+      document.addEventListener('visibilitychange', resumeAnimation);
+      motionPreference.addEventListener('change', resumeAnimation);
+      compactScreen.addEventListener('change', resumeAnimation);
+      if (document.fonts) document.fonts.ready.then(resumeAnimation);
+      animate();
+      window.addEventListener('resize', () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w && h) {
+          camera.aspect = w / h;
+          camera.position.z = Math.max(6.4, 10.3 / camera.aspect);
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          resumeAnimation();
+        }
+      });
+    })();
+
+  </script>
+  <script src="/login/login.js?v=13625e778496" defer></script>
+</body>
+</html>

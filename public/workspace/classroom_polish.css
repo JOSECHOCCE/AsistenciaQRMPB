@@ -1,0 +1,361 @@
+/* ==========================================================================
+   T4 · Rol Docente — Cuaderno de Aula Táctil y Escaneable (TEACHER & Monitor)
+   Elevates ST-15 with calm editorial hierarchy, touch-friendly roll-call rows,
+   unified obsidian-wine scanner viewport, and architectural KPI strip.
+   ========================================================================== */
+
+.class-module {
+  margin-top: 4px;
+}
+
+.workspace[data-role='TEACHER'] .page-heading {
+  margin-bottom: 16px;
+}
+
+.class-top-bar {
+  margin-bottom: 16px;
+}
+
+.class-module .net-pill,
+.class-module .session-pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.class-module .session-pill.is-open {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.class-module .session-pill.is-planned,
+.class-module .session-pill.is-warning {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.class-module .session-pill.is-closed {
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+.class-channel-toggle {
+  padding: 6px 13px;
+  border-color: var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-size: 12px;
+}
+
+/* Filter Toolbar & Segmented Chips */
+.class-toolbar {
+  gap: 12px;
+}
+
+.class-filter-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-subtle);
+}
+
+.class-chip {
+  min-height: 34px;
+  padding: 5px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.class-chip:hover:not(.is-active) {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.class-chip.is-active {
+  border-color: rgba(122, 36, 58, 0.12);
+  background: var(--bg-surface);
+  color: var(--wine);
+  font-weight: 600;
+  box-shadow: var(--shadow-active-tab);
+}
+
+.class-search-input {
+  min-height: 40px;
+  border-color: var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+/* Section Picker Board (Tiempo 1) */
+.class-board-group {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.class-board-group.is-muted {
+  background: #fcfaf7;
+  border-color: var(--border-subtle);
+}
+
+.class-group-header {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-tint);
+}
+
+.class-group-header h2 {
+  font: 500 18px/1.25 var(--font-serif);
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.class-group-header p {
+  color: var(--ink-muted);
+}
+
+.class-count-pill {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.class-count-pill.is-available {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.class-section-row {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--dur-fast);
+}
+
+.class-section-row:hover {
+  background: var(--bg-tint);
+}
+
+.class-section-row.is-suggested {
+  background: #fffcf9;
+}
+
+.class-section-row.is-locked {
+  background: #faf6f2;
+  color: var(--ink-muted);
+}
+
+.class-section-title strong {
+  font: 500 17px/1.25 var(--font-serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.class-tutor-badge {
+  background: var(--wine-soft);
+  color: var(--wine);
+  border: 1px solid var(--wine-border);
+  font-weight: 600;
+}
+
+.class-section-meta {
+  color: var(--ink-secondary);
+}
+
+/* Active Session Focus Mode (Tiempo 2 · Cuaderno de Aula) */
+.class-focus-bar {
+  padding: 18px 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.class-focus-title h2 {
+  font: 500 22px/1.2 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.class-focus-title p {
+  color: var(--ink-secondary);
+}
+
+.class-release-btn {
+  border-color: var(--err-border);
+  background: var(--err-bg);
+  color: var(--err-ink);
+}
+
+.class-release-btn:hover {
+  background: #f9dce2;
+}
+
+.class-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  padding: 20px 22px;
+}
+
+.class-panel-head h3 {
+  font: 500 18px/1.25 var(--font-serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.class-scanner-viewport {
+  border-radius: 13px;
+  background: linear-gradient(158deg, #1d0f14 0%, #12090c 58%, #251219 100%);
+  border: 1px solid rgba(232, 180, 154, 0.16);
+  min-height: 235px;
+}
+
+.class-scanner-controls input {
+  min-height: 40px;
+  border-color: var(--border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.class-preview-empty {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-tint);
+  color: var(--ink-secondary);
+}
+
+.class-preview-photo {
+  width: 88px;
+  height: 106px;
+  border-radius: 11px;
+  border-color: var(--border-default);
+  background: var(--wine-soft);
+  color: var(--wine);
+}
+
+.class-preview-meta h4 {
+  font: 500 19px/1.25 var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.class-ttl-bar {
+  background: var(--bg-subtle);
+}
+
+.class-ttl-fill {
+  background: var(--wine);
+}
+
+/* Admin Real-time Classroom Monitor KPI Band (single architectural sheet) */
+.class-kpi-grid {
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.class-kpi-card {
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.class-kpi-card + .class-kpi-card {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.class-kpi-card.is-live {
+  background: #f5fbf7;
+}
+
+.class-kpi-card.is-warning {
+  background: #fef9f0;
+}
+
+.class-kpi-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.class-kpi-value {
+  font: 500 32px/1.1 var(--font-serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+/* Roll-Call & Monitor Tables — crisp editorial rows, generous touch targets */
+.class-table-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.class-table th {
+  padding: 11px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.class-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.class-table tbody tr:hover td {
+  background: var(--bg-tint);
+}
+
+.class-badge.is-open {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--ok-border);
+}
+
+.class-badge.is-planned {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: var(--warn-border);
+}
+
+.class-badge.is-closed {
+  background: var(--info-bg);
+  color: var(--info-ink);
+  border-color: var(--info-border);
+}
+
+@media (max-width: 860px) {
+  .class-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .class-kpi-card:nth-child(3),
+  .class-kpi-card:nth-child(4) {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .class-kpi-card:nth-child(3) {
+    border-left: 0;
+  }
+}

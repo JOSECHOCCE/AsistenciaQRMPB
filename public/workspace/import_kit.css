@@ -1,0 +1,99 @@
+/* Shared pro import UX kit styles (ST-07 & ST-10): modern staged loader, auto-match badges, sample previews */
+
+.ik-loader {
+  margin: 14px 0;
+  padding: 18px 20px;
+  border: 1px solid #e4d8d0;
+  border-radius: 12px;
+  background: #fbf7f4;
+}
+.ik-loader-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c2320;
+}
+.ik-loader-meta {
+  margin: 5px 0 0;
+  color: #665250;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ik-loader .app-loading-track { margin-block-start: 16px; }
+
+/* Auto-matching pills & sample value hints */
+.ik-auto-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid #c3e2cf;
+  background: #eef8f2;
+  color: #1d5737;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.ik-auto-banner.is-partial {
+  border-color: #ead3a6;
+  background: #fef8ea;
+  color: #7a4b0b;
+}
+
+.ik-match-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.ik-match-pill.is-auto {
+  background: #e6f5ec;
+  color: #1c603a;
+}
+
+.ik-match-pill.is-saved {
+  background: #f4e8ef;
+  color: #6f2138;
+}
+
+.ik-match-pill.is-missing {
+  background: #fef3dc;
+  color: #8a4b08;
+}
+
+.ik-sample-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: #6b5b55;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ik-template-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ik-review-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
